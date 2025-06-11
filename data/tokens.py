@@ -1,0 +1,9 @@
+PAD = 0
+SOS = 1
+EOS = 2
+UNK = 3
+
+PAD_TOKEN = "<PAD>"
+SOS_TOKEN = "<SOS>"
+EOS_TOKEN = "<EOS>"
+UNK_TOKEN = "<UNK>"
