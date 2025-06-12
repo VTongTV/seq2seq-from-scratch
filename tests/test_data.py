@@ -1,5 +1,6 @@
 from data.preprocess import tokenize_en, tokenize_fr
-from data.tokens import EOS_TOKEN
+from data.tokens import EOS, EOS_TOKEN, PAD, PAD_TOKEN, SOS, SOS_TOKEN, UNK, UNK_TOKEN
+from data.vocabulary import Vocabulary
 
 
 def test_tokenize_en_round_trip():
@@ -31,3 +32,36 @@ def test_tokenize_fr_apostrophe_separate_word():
 def test_tokenize_fr_has_eos():
     tokens = tokenize_fr("bonjour")
     assert tokens[-1] == EOS_TOKEN
+
+
+def test_vocab_special_token_positions():
+    vocab = Vocabulary()
+    assert vocab.lookup(PAD_TOKEN) == PAD
+    assert vocab.lookup(SOS_TOKEN) == SOS
+    assert vocab.lookup(EOS_TOKEN) == EOS
+    assert vocab.lookup(UNK_TOKEN) == UNK
+
+
+def test_vocab_add_word():
+    vocab = Vocabulary()
+    idx = vocab.add_word("hello")
+    assert idx == 4
+    assert vocab.add_word("hello") == 4
+
+
+def test_vocab_lookup_unknown():
+    vocab = Vocabulary()
+    assert vocab.lookup("nonexistent") == UNK
+
+
+def test_vocab_len():
+    vocab = Vocabulary()
+    vocab.add_word("a")
+    vocab.add_word("b")
+    assert len(vocab) == 6
+
+
+def test_vocab_reverse_mapping():
+    vocab = Vocabulary()
+    idx = vocab.add_word("bonjour")
+    assert vocab.idx2word[idx] == "bonjour"
