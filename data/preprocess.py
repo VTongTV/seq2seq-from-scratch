@@ -6,4 +6,4 @@ def tokenize_en(text):
 
 
 def tokenize_fr(text):
-    return text.lower().replace("'", " '").split() + [EOS_TOKEN]
+    return text.lower().replace("'", " ' ").split() + [EOS_TOKEN]
