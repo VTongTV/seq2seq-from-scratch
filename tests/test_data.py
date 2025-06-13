@@ -1,4 +1,5 @@
 from data.preprocess import tokenize_en, tokenize_fr
+from data.reverse_source import reverse_source
 from data.tokens import EOS, EOS_TOKEN, PAD, PAD_TOKEN, SOS, SOS_TOKEN, UNK, UNK_TOKEN
 from data.vocabulary import Vocabulary
 
@@ -65,3 +66,20 @@ def test_vocab_reverse_mapping():
     vocab = Vocabulary()
     idx = vocab.add_word("bonjour")
     assert vocab.idx2word[idx] == "bonjour"
+
+
+def test_reverse_source_three_tokens():
+    assert reverse_source(["a", "b", "c"]) == ["c", "b", "a"]
+
+
+def test_reverse_source_single_token():
+    assert reverse_source(["a"]) == ["a"]
+
+
+def test_reverse_source_empty():
+    assert reverse_source([]) == []
+
+
+def test_reverse_source_preserves_eos_position():
+    tokens = ["a", "b", "<EOS>"]
+    assert reverse_source(tokens) == ["<EOS>", "b", "a"]
