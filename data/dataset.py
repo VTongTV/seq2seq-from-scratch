@@ -1,8 +1,11 @@
+from collections import namedtuple
+
 import torch
 from torch.utils.data import Dataset
 
-from data.dataset import TranslationPair
 from data.tokens import UNK
+
+TranslationPair = namedtuple("TranslationPair", "src_tokens tgt_tokens")
 
 
 class TranslationDataset(Dataset):
