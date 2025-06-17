@@ -1,3 +1,4 @@
+from data.bucket_sampler import BucketBatchSampler
 from data.collate import collate_fn
 from data.dataset import TranslationDataset, TranslationPair
 from data.dataloader import get_dataloader
@@ -131,3 +132,19 @@ def test_dataloader_batches_all_items():
     loader = get_dataloader(dataset, batch_size=2, shuffle=False)
     seen = sum(batch["src"].size(0) for batch in loader)
     assert seen == 3
+
+
+def test_bucket_sampler_batches_cover_all_indices():
+    lengths = [1, 2, 3, 10, 11, 12, 50, 51, 52]
+    sampler = BucketBatchSampler(lengths, 3, shuffle=False)
+    covered = [idx for batch in sampler for idx in batch]
+    assert sorted(covered) == list(range(len(lengths)))
+
+
+def test_bucket_sampler_groups_similar_lengths():
+    lengths = [1, 2, 3, 50, 51, 52]
+    sampler = BucketBatchSampler(lengths, 3, shuffle=False)
+    batches = list(sampler)
+    for batch in batches:
+        batch_lens = [lengths[i] for i in batch]
+        assert max(batch_lens) - min(batch_lens) <= 2
