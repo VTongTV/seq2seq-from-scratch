@@ -11,10 +11,11 @@ def collate_fn(batch):
     src_padded = torch.nn.utils.rnn.pad_sequence(src, batch_first=True, padding_value=PAD)
     tgt_padded = torch.nn.utils.rnn.pad_sequence(tgt, batch_first=True, padding_value=PAD)
     source = torch.full((len(batch), 1), SOS, dtype=torch.long)
-    target = torch.cat([source, tgt_padded], dim=1)
+    decoder_input = torch.cat([source, tgt_padded], dim=1)
     return {
         "src": src_padded,
         "tgt": tgt_padded,
+        "decoder_input": decoder_input,
         "src_len": src_lens,
         "tgt_len": tgt_lens,
     }

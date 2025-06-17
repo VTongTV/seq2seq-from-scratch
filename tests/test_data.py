@@ -1,3 +1,6 @@
+from data.collate import collate_fn
+from data.dataset import TranslationDataset, TranslationPair
+from data.dataloader import get_dataloader
 from data.preprocess import tokenize_en, tokenize_fr
 from data.reverse_source import reverse_source
 from data.tokens import EOS, EOS_TOKEN, PAD, PAD_TOKEN, SOS, SOS_TOKEN, UNK, UNK_TOKEN
@@ -83,3 +86,48 @@ def test_reverse_source_empty():
 def test_reverse_source_preserves_eos_position():
     tokens = ["a", "b", "<EOS>"]
     assert reverse_source(tokens) == ["<EOS>", "b", "a"]
+
+
+def _make_dataset():
+    en_vocab = Vocabulary()
+    fr_vocab = Vocabulary()
+    for word in ["a", "b", "c", "d"]:
+        en_vocab.add_word(word)
+        fr_vocab.add_word(word)
+    pairs = [
+        TranslationPair(["a", "b", "<EOS>"], ["a", "b", "<EOS>"]),
+        TranslationPair(["c", "d", "<EOS>"], ["c", "d", "<EOS>"]),
+        TranslationPair(["a", "<EOS>"], ["a", "<EOS>"]),
+    ]
+    return TranslationDataset(en_vocab, fr_vocab, pairs), en_vocab, fr_vocab
+
+
+def test_colate_pads_to_max_length():
+    dataset, _, _ = _make_dataset()
+    batch = [dataset[0], dataset[2]]
+    collated = collate_fn(batch)
+    assert collated["src"].shape[1] == 3
+    assert collated["tgt"].shape[1] == 3
+
+
+def test_collate_prepends_sos():
+    dataset, _, _ = _make_dataset()
+    batch = [dataset[0]]
+    collated = collate_fn(batch)
+    assert collated["decoder_input"][0, 0].item() == SOS
+
+
+def test_dataloader_yields_correct_shapes():
+    dataset, _, _ = _make_dataset()
+    loader = get_dataloader(dataset, batch_size=2, shuffle=False)
+    for batch in loader:
+        assert batch["src"].dim() == 2
+        assert batch["tgt"].dim() == 2
+        assert batch["src"].size(0) == batch["tgt"].size(0)
+
+
+def test_dataloader_batches_all_items():
+    dataset, _, _ = _make_dataset()
+    loader = get_dataloader(dataset, batch_size=2, shuffle=False)
+    seen = sum(batch["src"].size(0) for batch in loader)
+    assert seen == 3
