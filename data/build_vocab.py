@@ -1,6 +1,6 @@
-import json
 from collections import Counter
 
+from data.serialize_vocab import save_vocab
 from data.vocabulary import Vocabulary
 
 
@@ -16,11 +16,6 @@ def build_vocabulary(token_files, max_size=None):
     return vocab
 
 
-def save_vocab_json(vocab, path):
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(list(vocab.idx2word.items()), f, ensure_ascii=False)
-
-
 def main():
     import argparse
 
@@ -30,7 +25,7 @@ def main():
     parser.add_argument("--max-size", type=int, default=None)
     args = parser.parse_args()
     vocab = build_vocabulary(args.input, args.max_size)
-    save_vocab_json(vocab, args.output)
+    save_vocab(vocab, args.output)
 
 
 if __name__ == "__main__":
