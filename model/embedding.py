@@ -7,6 +7,7 @@ class Embedding(nn.Module):
     def __init__(self, vocab_size, embedding_size):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, embedding_size)
+        self.reset_parameters()
 
     def reset_parameters(self):
         self.embedding.weight.data.uniform_(-INIT_RANGE, INIT_RANGE)
