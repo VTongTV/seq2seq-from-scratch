@@ -36,6 +36,31 @@ def test_lstm_cell_matches_pytorch():
     assert torch.allclose(h, h_ref.squeeze(0), atol=1e-5)
 
 
+def test_embedding_init_range():
+    torch.manual_seed(0)
+    embed = Embedding(100, 32)
+    assert embed.embedding.weight.min().item() >= -0.08
+    assert embed.embedding.weight.max().item() <= 0.08
+
+
+def test_embedding_forward_shape():
+    torch.manual_seed(0)
+    embed = Embedding(100, 32)
+    ids = torch.randint(0, 100, (4, 10))
+    output = embed(ids)
+    assert output.shape == (4, 10, 32)
+
+
+def test_embedding_gradient_flows():
+    torch.manual_seed(0)
+    embed = Embedding(100, 32)
+    ids = torch.tensor([[1, 2, 3]])
+    output = embed(ids).sum()
+    output.backward()
+    assert embed.embedding.weight.grad is not None
+    assert embed.embedding.weight.grad.sum().item() != 0
+
+
 def test_lstm_cell_state_shapes():
     torch.manual_seed(0)
     cell = LSTMCell(10, 20)
