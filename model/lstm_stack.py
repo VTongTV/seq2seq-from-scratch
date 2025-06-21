@@ -4,6 +4,12 @@ import torch.nn as nn
 from model.lstm_cell import LSTMCell
 
 
+def zero_state(num_layers, batch_size, hidden_size, device=None):
+    h = torch.zeros(num_layers, batch_size, hidden_size, device=device)
+    c = torch.zeros(num_layers, batch_size, hidden_size, device=device)
+    return h, c
+
+
 class LSTMStack(nn.Module):
     def __init__(self, input_size, hidden_size, num_layers):
         super().__init__()
@@ -17,9 +23,7 @@ class LSTMStack(nn.Module):
 
     def init_state(self, batch_size):
         device = next(self.parameters()).device
-        h = torch.zeros(self.num_layers, batch_size, self.hidden_size, device=device)
-        c = torch.zeros(self.num_layers, batch_size, self.hidden_size, device=device)
-        return h, c
+        return zero_state(self.num_layers, batch_size, self.hidden_size, device)
 
     def forward(self, x, state=None):
         seq_len, batch_size, _ = x.shape
