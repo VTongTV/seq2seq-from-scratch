@@ -2,6 +2,7 @@ import torch
 
 from model.embedding import Embedding
 from model.lstm_cell import LSTMCell
+from model.lstm_stack import LSTMStack
 
 
 def _ltsm_cell_from_pytorch(reference_lstm, input_size, hidden_size):
@@ -15,6 +16,15 @@ def _ltsm_cell_from_pytorch(reference_lstm, input_size, hidden_size):
     cell.h2h.weight.data.copy_(weight_hh)
     cell.h2h.bias.data.copy_(bias_hh)
     return cell
+
+
+def _copy_stack_from_pytorch(stack, reference, num_layers):
+    for layer in range(num_layers):
+        cell = stack.layers[layer]
+        cell.i2h.weight.data.copy_(getattr(reference, f"weight_ih_l{layer}"))
+        cell.i2h.bias.data.copy_(getattr(reference, f"bias_ih_l{layer}"))
+        cell.h2h.weight.data.copy_(getattr(reference, f"weight_hh_l{layer}"))
+        cell.h2h.bias.data.copy_(getattr(reference, f"bias_hh_l{layer}"))
 
 
 def test_lstm_cell_matches_pytorch():
@@ -34,6 +44,17 @@ def test_lstm_cell_matches_pytorch():
     out_ours = torch.stack(outputs, dim=1)
     assert torch.allclose(out_ours, out_ref, atol=1e-5)
     assert torch.allclose(h, h_ref.squeeze(0), atol=1e-5)
+
+
+def test_lstm_cell_state_shapes():
+    torch.manual_seed(0)
+    cell = LSTMCell(10, 20)
+    x = torch.randn(4, 10)
+    h = torch.zeros(4, 20)
+    c = torch.zeros(4, 20)
+    h, c = cell(x, (h, c))
+    assert h.shape == (4, 20)
+    assert c.shape == (4, 20)
 
 
 def test_embedding_init_range():
@@ -61,12 +82,15 @@ def test_embedding_gradient_flows():
     assert embed.embedding.weight.grad.sum().item() != 0
 
 
-def test_lstm_cell_state_shapes():
+def test_lstm_stack_matches_pytorch():
     torch.manual_seed(0)
-    cell = LSTMCell(10, 20)
-    x = torch.randn(4, 10)
-    h = torch.zeros(4, 20)
-    c = torch.zeros(4, 20)
-    h, c = cell(x, (h, c))
-    assert h.shape == (4, 20)
-    assert c.shape == (4, 20)
+    input_size, hidden_size, num_layers = 8, 16, 4
+    batch, seq_len = 3, 5
+    reference = torch.nn.LSTM(input_size, hidden_size, num_layers, batch_first=True)
+    stack = LSTMStack(input_size, hidden_size, num_layers)
+    _copy_stack_from_pytorch(stack, reference, num_layers)
+    x = torch.randn(batch, seq_len, input_size)
+    out_ref, (h_ref, _) = reference(x)
+    out_ours, (h_ours, _) = stack(x.transpose(0, 1))
+    assert torch.allclose(out_ours.transpose(0, 1), out_ref, atol=1e-5)
+    assert torch.allclose(h_ours, h_ref, atol=1e-5)
