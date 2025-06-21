@@ -12,4 +12,6 @@ class EncoderLSTM(nn.Module):
 
     def forward(self, input_ids):
         embedded = self.embedding(input_ids)
-        return self.lstm(embedded.transpose(0, 1))
+        output, (h, c) = self.lstm(embedded.transpose(0, 1))
+        context = (h, c)
+        return output, context
