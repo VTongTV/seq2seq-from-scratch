@@ -1,0 +1,38 @@
+import torch
+import torch.nn as nn
+
+from model.lstm_cell import LSTMCell
+
+
+class LSTMStack(nn.Module):
+    def __init__(self, input_size, hidden_size, num_layers):
+        super().__init__()
+        self.input_size = input_size
+        self.hidden_size = hidden_size
+        self.num_layers = num_layers
+        self.layers = nn.ModuleList()
+        for layer in range(num_layers):
+            layer_input = input_size if layer == 0 else hidden_size
+            self.layers.append(LSTMCell(layer_input, hidden_size))
+
+    def init_state(self, batch_size):
+        device = next(self.parameters()).device
+        h = torch.zeros(self.num_layers, batch_size, self.hidden_size, device=device)
+        c = torch.zeros(self.num_layers, batch_size, self.hidden_size, device=device)
+        return h, c
+
+    def forward(self, x, state=None):
+        seq_len, batch_size, _ = x.shape
+        if state is None:
+            state = self.init_state(batch_size)
+        h, c = state
+        outputs = []
+        for t in range(seq_len):
+            layer_input = x[t]
+            for layer in range(self.num_layers):
+                layer_input, c_new = self.layers[layer](layer_input, (h[layer], c[layer]))
+                h[layer] = layer_input
+                c[layer] = c_new
+            outputs.append(layer_input)
+        output = torch.stack(outputs, dim=0)
+        return output, (h, c)
