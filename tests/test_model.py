@@ -1,6 +1,7 @@
 import torch
 
 from model.embedding import Embedding
+from model.encoder import EncoderLSTM
 from model.lstm_cell import LSTMCell
 from model.lstm_stack import LSTMStack
 
@@ -94,3 +95,21 @@ def test_lstm_stack_matches_pytorch():
     out_ours, (h_ours, _) = stack(x.transpose(0, 1))
     assert torch.allclose(out_ours.transpose(0, 1), out_ref, atol=1e-5)
     assert torch.allclose(h_ours, h_ref, atol=1e-5)
+
+
+def test_encoder_output_shape():
+    torch.manual_seed(0)
+    encoder = EncoderLSTM(vocab_size=100, embedding_size=16, hidden_size=32, num_layers=4)
+    ids = torch.randint(0, 100, (3, 8))
+    output, (h, c) = encoder(ids)
+    assert output.shape == (8, 3, 32)
+    assert h.shape == (4, 3, 32)
+    assert c.shape == (4, 3, 32)
+
+
+def test_encoder_context_is_final_hidden():
+    torch.manual_seed(0)
+    encoder = EncoderLSTM(vocab_size=100, embedding_size=16, hidden_size=32, num_layers=4)
+    ids = torch.randint(0, 100, (3, 8))
+    output, (h, c) = encoder(ids)
+    assert torch.equal(output[-1], h[-1])
