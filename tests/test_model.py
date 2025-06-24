@@ -1,5 +1,6 @@
 import torch
 
+from model.decoder import DecoderLSTM
 from model.embedding import Embedding
 from model.encoder import EncoderLSTM
 from model.lstm_cell import LSTMCell
@@ -113,3 +114,33 @@ def test_encoder_context_is_final_hidden():
     ids = torch.randint(0, 100, (3, 8))
     output, (h, c) = encoder(ids)
     assert torch.equal(output[-1], h[-1])
+
+
+def _decoder_state(batch, hidden_size, num_layers):
+    h = torch.zeros(num_layers, batch, hidden_size)
+    c = torch.zeros(num_layers, batch, hidden_size)
+    return h, c
+
+
+def test_decoder_teacher_forcing_shape():
+    torch.manual_seed(0)
+    decoder = DecoderLSTM(vocab_size=50, embedding_size=16, hidden_size=32, num_layers=4)
+    state = _decoder_state(3, 32, 4)
+    decoder_input = torch.randint(0, 50, (3, 6))
+    logits, new_state = decoder(decoder_input, state)
+    assert logits.shape == (3, 6, 50)
+    h, c = new_state
+    assert h.shape == (4, 3, 32)
+
+
+def test_decoder_free_run_stops_on_eos():
+    torch.manual_seed(0)
+    decoder = DecoderLSTM(vocab_size=50, embedding_size=16, hidden_size=32, num_layers=4)
+    with torch.no_grad():
+        decoder.out_proj.weight.data.zero_()
+        decoder.out_proj.bias.data.zero_()
+        decoder.out_proj.bias.data[2] = 10.0
+        state = _decoder_state(1, 32, 4)
+        output = decoder.decode(1, state, max_len=50)
+    assert output.shape[1] <= 50
+    assert torch.all(output == 2)
