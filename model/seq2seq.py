@@ -1,5 +1,6 @@
 import torch.nn as nn
 
+from data.tokens import SOS
 from model.decoder import DecoderLSTM
 from model.encoder import EncoderLSTM
 
@@ -14,3 +15,7 @@ class Seq2SeqModel(nn.Module):
         _, context = self.encoder(src)
         logits, _ = self.decoder(decoder_input, context)
         return logits
+
+    def translate(self, src, max_len=100):
+        _, context = self.encoder(src)
+        return self.decoder.decode(SOS, context, max_len)
