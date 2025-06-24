@@ -1,0 +1,16 @@
+import torch.nn as nn
+
+from model.decoder import DecoderLSTM
+from model.encoder import EncoderLSTM
+
+
+class Seq2SeqModel(nn.Module):
+    def __init__(self, src_vocab_size, tgt_vocab_size, embedding_size, hidden_size, num_layers):
+        super().__init__()
+        self.encoder = EncoderLSTM(src_vocab_size, embedding_size, hidden_size, num_layers)
+        self.decoder = DecoderLSTM(tgt_vocab_size, embedding_size, hidden_size, num_layers)
+
+    def forward(self, src, decoder_input):
+        _, context = self.encoder(src)
+        logits, _ = self.decoder(decoder_input, context)
+        return logits
