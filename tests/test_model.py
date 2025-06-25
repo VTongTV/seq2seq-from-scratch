@@ -3,6 +3,7 @@ import torch
 from model.decoder import DecoderLSTM
 from model.embedding import Embedding
 from model.encoder import EncoderLSTM
+from model.seq2seq import Seq2SeqModel
 from model.lstm_cell import LSTMCell
 from model.lstm_stack import LSTMStack
 
@@ -144,3 +145,20 @@ def test_decoder_free_run_stops_on_eos():
         output = decoder.decode(1, state, max_len=50)
     assert output.shape[1] <= 50
     assert torch.all(output == 2)
+
+
+def test_seq2seq_forward_shape():
+    torch.manual_seed(0)
+    model = Seq2SeqModel(100, 50, 16, 32, 4)
+    src = torch.randint(0, 100, (3, 8))
+    decoder_input = torch.randint(0, 50, (3, 6))
+    logits = model(src, decoder_input)
+    assert logits.shape == (3, 6, 50)
+
+
+def test_seq2seq_encoder_decoder_use_separate_parameters():
+    torch.manual_seed(0)
+    model = Seq2SeqModel(100, 120, 16, 32, 4)
+    encoder_params = set(model.encoder.parameters())
+    decoder_params = set(model.decoder.parameters())
+    assert encoder_params.isdisjoint(decoder_params)
