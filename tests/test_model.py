@@ -3,6 +3,7 @@ import torch
 from model.decoder import DecoderLSTM
 from model.embedding import Embedding
 from model.encoder import EncoderLSTM
+from model.loss import cross_entropy_with_padding
 from model.seq2seq import Seq2SeqModel
 from model.lstm_cell import LSTMCell
 from model.lstm_stack import LSTMStack
@@ -162,3 +163,32 @@ def test_seq2seq_encoder_decoder_use_separate_parameters():
     encoder_params = set(model.encoder.parameters())
     decoder_params = set(model.decoder.parameters())
     assert encoder_params.isdisjoint(decoder_params)
+
+
+def _log_loss(logits, targets):
+    log_probs = torch.log_softmax(logits, dim=-1)
+    return -log_probs.gather(-1, targets.unsqueeze(-1)).squeeze(-1)
+
+
+def test_loss_ignores_padding_positions():
+    logits = torch.randn(1, 3, 4)
+    targets = torch.tensor([[1, 2, 0]])
+    loss = cross_entropy_with_padding(logits, targets)
+    manual = _log_loss(logits, targets)
+    expected = manual[0, :2].mean()
+    assert torch.allclose(loss, expected)
+
+
+def test_loss_non_pad_tokens_have_positive_loss():
+    logits = torch.randn(1, 3, 4)
+    targets = torch.tensor([[3, 1, 2]])
+    loss = cross_entropy_with_padding(logits, targets)
+    assert loss.item() > 0
+
+
+def test_loss_perfect_prediction_is_near_zero():
+    logits = torch.randn(1, 3, 4)
+    logits = logits * 100
+    targets = logits.argmax(dim=-1)
+    loss = cross_entropy_with_padding(logits, targets)
+    assert loss.item() < 1e-6
