@@ -3,6 +3,7 @@ import torch
 from model.decoder import DecoderLSTM
 from model.embedding import Embedding
 from model.encoder import EncoderLSTM
+from model.init import uniform_init
 from model.loss import cross_entropy_with_padding
 from model.seq2seq import Seq2SeqModel
 from model.lstm_cell import LSTMCell
@@ -192,3 +193,21 @@ def test_loss_perfect_prediction_is_near_zero():
     targets = logits.argmax(dim=-1)
     loss = cross_entropy_with_padding(logits, targets)
     assert loss.item() < 1e-6
+
+
+def test_uniform_init_stays_in_range():
+    torch.manual_seed(0)
+    model = Seq2SeqModel(100, 50, 16, 32, 4)
+    uniform_init(model)
+    for param in model.parameters():
+        assert param.data.min() >= -0.08
+        assert param.data.max() <= 0.08
+
+
+def test_uniform_init_zeroes_biases():
+    torch.manual_seed(0)
+    model = Seq2SeqModel(100, 50, 16, 32, 4)
+    uniform_init(model)
+    for name, param in model.named_parameters():
+        if "bias" in name:
+            assert torch.all(param.data == 0)
