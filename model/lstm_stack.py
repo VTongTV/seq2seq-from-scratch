@@ -30,13 +30,18 @@ class LSTMStack(nn.Module):
         if state is None:
             state = self.init_state(batch_size)
         h, c = state
+        h_list = [h[layer] for layer in range(self.num_layers)]
+        c_list = [c[layer] for layer in range(self.num_layers)]
         outputs = []
         for t in range(seq_len):
             layer_input = x[t]
             for layer in range(self.num_layers):
-                layer_input, c_new = self.layers[layer](layer_input, (h[layer], c[layer]))
-                h[layer] = layer_input
-                c[layer] = c_new
+                layer_input, c_list[layer] = self.layers[layer](
+                    layer_input, (h_list[layer], c_list[layer])
+                )
+                h_list[layer] = layer_input
             outputs.append(layer_input)
         output = torch.stack(outputs, dim=0)
+        h = torch.stack(h_list, dim=0)
+        c = torch.stack(c_list, dim=0)
         return output, (h, c)
