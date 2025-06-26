@@ -7,12 +7,15 @@ from model.lstm_stack import LSTMStack
 
 
 class DecoderLSTM(nn.Module):
-    def __init__(self, vocab_size, embedding_size, hidden_size, num_layers, output_size=None):
+    def __init__(self, vocab_size, embedding_size, hidden_size, num_layers, output_size=None, tie_weights=False):
         super().__init__()
         self.output_size = output_size if output_size is not None else vocab_size
+        self.tie_weights = tie_weights
         self.embedding = Embedding(vocab_size, embedding_size)
         self.lstm = LSTMStack(embedding_size, hidden_size, num_layers)
         self.out_proj = nn.Linear(hidden_size, self.output_size)
+        if tie_weights:
+            self.out_proj.weight = self.embedding.embedding.weight
 
     def forward(self, decoder_input, state):
         embedded = self.embedding(decoder_input)
