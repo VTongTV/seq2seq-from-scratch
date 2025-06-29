@@ -5,6 +5,7 @@ from model.embedding import Embedding
 from model.encoder import EncoderLSTM
 from model.init import uniform_init
 from model.loss import cross_entropy_with_padding
+from model.reverse_seq2seq import ReverseSeq2Seq
 from model.seq2seq import Seq2SeqModel
 from model.lstm_cell import LSTMCell
 from model.lstm_stack import LSTMStack
@@ -211,3 +212,16 @@ def test_uniform_init_zeroes_biases():
     for name, param in model.named_parameters():
         if "bias" in name:
             assert torch.all(param.data == 0)
+
+
+def test_reverse_seq2seq_flips_source():
+    torch.manual_seed(0)
+    reverse = ReverseSeq2Seq(100, 50, 16, 32, 4)
+    plain = Seq2SeqModel(100, 50, 16, 32, 4)
+    reverse.load_state_dict(plain.state_dict())
+    src = torch.randint(0, 100, (2, 8))
+    decoder_input = torch.randint(0, 50, (2, 6))
+    with torch.no_grad():
+        reversed_logits = reverse(src, decoder_input)
+        plain_logits = plain(src.flip(1), decoder_input)
+    assert torch.allclose(reversed_logits, plain_logits)
