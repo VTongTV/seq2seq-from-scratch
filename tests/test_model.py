@@ -5,10 +5,10 @@ from model.embedding import Embedding
 from model.encoder import EncoderLSTM
 from model.init import uniform_init
 from model.loss import cross_entropy_with_padding
-from model.reverse_seq2seq import ReverseSeq2Seq
-from model.seq2seq import Seq2SeqModel
 from model.lstm_cell import LSTMCell
 from model.lstm_stack import LSTMStack
+from model.reverse_seq2seq import ReverseSeq2Seq
+from model.seq2seq import Seq2SeqModel
 
 
 def _ltsm_cell_from_pytorch(reference_lstm, input_size, hidden_size):
@@ -225,3 +225,26 @@ def test_reverse_seq2seq_flips_source():
         reversed_logits = reverse(src, decoder_input)
         plain_logits = plain(src.flip(1), decoder_input)
     assert torch.allclose(reversed_logits, plain_logits)
+
+
+def test_integration_full_forward_pass():
+    torch.manual_seed(0)
+    model = Seq2SeqModel(100, 50, 16, 32, 4)
+    src = torch.randint(0, 100, (2, 8))
+    decoder_input = torch.randint(0, 50, (2, 6))
+    logits = model(src, decoder_input)
+    assert logits.shape == (2, 6, 50)
+    assert torch.isfinite(logits).all()
+
+
+def test_integration_loss_end_to_end():
+    torch.manual_seed(0)
+    model = Seq2SeqModel(100, 50, 16, 32, 4)
+    src = torch.randint(0, 100, (2, 8))
+    decoder_input = torch.randint(0, 50, (2, 6))
+    target = torch.randint(1, 50, (2, 6))
+    logits = model(src, decoder_input)
+    loss = cross_entropy_with_padding(logits, target)
+    assert loss.dim() == 0
+    assert torch.isfinite(loss)
+    assert loss.item() > 0
