@@ -4,6 +4,7 @@ from model.decoder import DecoderLSTM
 from model.embedding import Embedding
 from model.encoder import EncoderLSTM
 from model.ensemble import EnsembleModel
+from model.count import count_parameters
 from model.init import uniform_init
 from model.loss import cross_entropy_with_padding
 from model.lstm_cell import LSTMCell
@@ -264,3 +265,12 @@ def test_ensemble_averages_log_probs():
         ]
         expected = torch.stack(single_log_probs, dim=0).mean(dim=0)
     assert torch.allclose(ens_out, expected, atol=1e-6)
+
+
+def test_count_parameters_small_model():
+    torch.manual_seed(0)
+    model = Seq2SeqModel(100, 50, 16, 32, 4)
+    total = count_parameters(model)
+    assert total > 0
+    assert model.encoder.embedding.embedding.weight.numel() > 0
+    assert model.decoder.embedding.embedding.weight.numel() > 0
