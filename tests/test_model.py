@@ -3,6 +3,7 @@ import torch
 from model.decoder import DecoderLSTM
 from model.embedding import Embedding
 from model.encoder import EncoderLSTM
+from model.ensemble import EnsembleModel
 from model.init import uniform_init
 from model.loss import cross_entropy_with_padding
 from model.lstm_cell import LSTMCell
@@ -248,3 +249,18 @@ def test_integration_loss_end_to_end():
     assert loss.dim() == 0
     assert torch.isfinite(loss)
     assert loss.item() > 0
+
+
+def test_ensemble_averages_log_probs():
+    torch.manual_seed(0)
+    models = [Seq2SeqModel(100, 50, 16, 32, 4) for _ in range(2)]
+    ensemble = EnsembleModel(models)
+    src = torch.randint(0, 100, (2, 8))
+    decoder_input = torch.randint(0, 50, (2, 6))
+    with torch.no_grad():
+        ens_out = ensemble(src, decoder_input)
+        single_log_probs = [
+            torch.log_softmax(model(src, decoder_input), dim=-1) for model in models
+        ]
+        expected = torch.stack(single_log_probs, dim=0).mean(dim=0)
+    assert torch.allclose(ens_out, expected, atol=1e-6)
