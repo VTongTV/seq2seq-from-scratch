@@ -5,6 +5,7 @@ from model.factory import create_model
 from model.config import ModelConfig
 from model.loss import cross_entropy_with_padding
 from model.seq2seq import Seq2SeqModel
+from train.checkpoint import load_checkpoint, save_checkpoint
 from train.grad_clip import clip_gradient_norm, normalize_gradients
 from train.scheduler import HalvingScheduler
 
@@ -65,3 +66,16 @@ def test_lr_scheduler_halving_pattern():
     assert abs(scheduler.lr_at(7.5) - 0.021875) < 1e-9
     scheduler.step(6)
     assert abs(optimizer.param_groups[0]["lr"] - 0.175) < 1e-9
+
+
+def test_checkpoint_save_load_roundtrip():
+    import tempfile
+    torch.manual_seed(0)
+    model = Seq2SeqModel(100, 50, 16, 32, 4)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.7)
+    with tempfile.TemporaryDirectory() as d:
+        path = d + "/ckpt.pt"
+        save_checkpoint(model, optimizer, epoch=3, best_loss=1.2, path=path)
+        epoch, best_loss = load_checkpoint(model, optimizer, path)
+    assert epoch == 3
+    assert best_loss == 1.2
