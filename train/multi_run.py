@@ -14,8 +14,7 @@ def run_once(config, dataloader, run_index, out_dir, epochs=8, lr=0.7, criterion
     optimizer = make_sgd_optimizer(model, lr=lr)
     for _ in range(epochs):
         for batch in dataloader:
-            src, decoder_input, target = batch["src"], batch["decoder_input"], batch["tgt"]
-            train_step(model, (src, decoder_input, target), optimizer, criterion)
+            train_step(model, batch, optimizer, criterion)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f"run_{run_index}.pt")
     save_checkpoint(model, optimizer, epochs, 0.0, path)

@@ -7,8 +7,8 @@ def val_loss(model, dataloader, criterion):
     num_batches = 0
     with torch.no_grad():
         for batch in dataloader:
-            src, decoder_input, target = batch
-            logits = model(src, decoder_input)
-            total_loss += criterion(logits, target).item()
+            logits = model(batch["src"], batch["decoder_input"])
+            loss = criterion(logits[:, :-1], batch["tgt"])
+            total_loss += loss.item()
             num_batches += 1
     return total_loss / num_batches
