@@ -36,3 +36,11 @@ def beam_search(model, source, beam_size=12, max_len=100, eos_id=EOS, sos_id=SOS
     finished += beam
     finished.sort(key=lambda c: c.log_prob, reverse=True)
     return finished[:beam_size]
+
+
+def beam_search_sizes(model, source, sizes=(1, 2, 12), max_len=100):
+    results = {}
+    for size in sizes:
+        hyps = beam_search(model, source, beam_size=size, max_len=max_len)
+        results[size] = hyps[0] if hyps else None
+    return results
