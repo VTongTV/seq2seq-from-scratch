@@ -1,6 +1,7 @@
 import torch
 
 from infer.beam_search import beam_search
+from infer.ensemble_beam import ensemble_beam_search
 from infer.greedy import greedy_decode
 from model.seq2seq import Seq2SeqModel
 
@@ -39,5 +40,18 @@ def test_beam_search_scores_are_ordered():
     model.eval()
     source = torch.randint(0, 50, (1, 6))
     hyps = beam_search(model, source, beam_size=3, max_len=25)
+    scores = [h.log_prob for h in hyps]
+    assert scores == sorted(scores, reverse=True)
+
+
+def test_ensemble_beam_search_runs_across_models():
+    torch.manual_seed(0)
+    model_a = Seq2SeqModel(50, 40, 16, 32, 4)
+    model_b = Seq2SeqModel(50, 40, 16, 32, 4)
+    model_a.eval()
+    model_b.eval()
+    source = torch.randint(0, 50, (1, 7))
+    hyps = ensemble_beam_search([model_a, model_b], source, beam_size=4, max_len=20)
+    assert len(hyps) == 4
     scores = [h.log_prob for h in hyps]
     assert scores == sorted(scores, reverse=True)
