@@ -3,6 +3,7 @@ import torch
 from infer.beam_search import beam_search
 from infer.ensemble_beam import ensemble_beam_search
 from infer.greedy import greedy_decode
+from infer.nbest_rescore import nbest_rescore
 from model.seq2seq import Seq2SeqModel
 
 
@@ -55,3 +56,28 @@ def test_ensemble_beam_search_runs_across_models():
     assert len(hyps) == 4
     scores = [h.log_prob for h in hyps]
     assert scores == sorted(scores, reverse=True)
+
+
+def test_nbest_rescore_returns_one_score_per_hypothesis():
+    torch.manual_seed(0)
+    model = Seq2SeqModel(50, 40, 16, 32, 4)
+    model.eval()
+    source = torch.randint(0, 50, (1, 6))
+    nbest = [[2], [3, 4, 2], [5, 6, 7, 2]]
+    scores = nbest_rescore(model, source, nbest)
+    assert len(scores) == 3
+    for score in scores:
+        assert score < 0.0
+
+
+def test_nbest_rescore_averages_baseline_scores():
+    torch.manual_seed(1)
+    model = Seq2SeqModel(50, 40, 16, 32, 4)
+    model.eval()
+    source = torch.randint(0, 50, (1, 6))
+    nbest = [[2], [3, 4, 2]]
+    lstm_only = nbest_rescore(model, source, nbest)
+    baselines = [1.0, 0.5]
+    combined = nbest_rescore(model, source, nbest, baselines)
+    expected = [(lstm + baseline) / 2 for lstm, baseline in zip(lstm_only, baselines)]
+    assert combined == expected
