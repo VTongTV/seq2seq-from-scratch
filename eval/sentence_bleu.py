@@ -1,3 +1,4 @@
+import math
 from collections import Counter
 
 
@@ -21,7 +22,12 @@ def bleu_single(reference, candidate, max_n=4):
             precisions.append(0.0)
         else:
             precisions.append(matches[n] / total)
-    brevity = min(1.0, len(reference) / len(candidate)) if len(candidate) > 0 else 0.0
+    if len(candidate) == 0:
+        return 0.0
+    if len(candidate) > len(reference):
+        brevity = 1.0
+    else:
+        brevity = math.exp(1 - len(reference) / len(candidate))
     if 0.0 in precisions:
         return 0.0
     return brevity * (precisions[0] * precisions[1] * precisions[2] * precisions[3]) ** 0.25

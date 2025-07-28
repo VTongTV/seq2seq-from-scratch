@@ -1,3 +1,4 @@
+import math
 from collections import Counter
 
 from eval.sentence_bleu import ngram_count
@@ -25,7 +26,10 @@ def corpus_bleu(references, candidates, max_n=4):
             precisions.append(match_n[n] / total_n[n])
     if cand_len == 0:
         return 0.0
-    brevity = min(1.0, ref_len / cand_len)
+    if cand_len > ref_len:
+        brevity = 1.0
+    else:
+        brevity = math.exp(1 - ref_len / cand_len)
     if 0.0 in precisions:
         return 0.0
     return 100.0 * brevity * (precisions[0] * precisions[1] * precisions[2] * precisions[3]) ** 0.25
