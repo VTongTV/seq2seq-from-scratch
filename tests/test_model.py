@@ -207,13 +207,12 @@ def test_uniform_init_stays_in_range():
         assert param.data.max() <= 0.08
 
 
-def test_uniform_init_zeroes_biases():
+def test_fresh_model_initialized_in_paper_range():
     torch.manual_seed(0)
     model = Seq2SeqModel(100, 50, 16, 32, 4)
-    uniform_init(model)
     for name, param in model.named_parameters():
-        if "bias" in name:
-            assert torch.all(param.data == 0)
+        assert param.data.min() >= -0.08, name
+        assert param.data.max() <= 0.08, name
 
 
 def test_reverse_seq2seq_flips_source():

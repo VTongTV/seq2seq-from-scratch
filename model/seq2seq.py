@@ -3,6 +3,7 @@ import torch.nn as nn
 from data.tokens import SOS
 from model.decoder import DecoderLSTM
 from model.encoder import EncoderLSTM
+from model.init import uniform_init
 
 
 class Seq2SeqModel(nn.Module):
@@ -10,6 +11,7 @@ class Seq2SeqModel(nn.Module):
         super().__init__()
         self.encoder = EncoderLSTM(src_vocab_size, embedding_size, hidden_size, num_layers)
         self.decoder = DecoderLSTM(tgt_vocab_size, embedding_size, hidden_size, num_layers)
+        uniform_init(self)
 
     def forward(self, src, decoder_input):
         _, context = self.encoder(src)
