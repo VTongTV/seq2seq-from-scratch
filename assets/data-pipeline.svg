@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" font-family="system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0e0b16"/><stop offset="100%" stop-color="#080610"/></linearGradient>
+    <linearGradient id="belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1a1525"/><stop offset="50%" stop-color="#2a2235"/><stop offset="100%" stop-color="#1a1525"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect width="1100" height="500" fill="url(#bg)"/>
+  <text x="550" y="28" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="600" opacity="0.8">Data Pipeline — Raw Text to Batched Tensors on a Factory Line</text>
+
+  <!-- ===== THE CONVEYOR BELT ===== -->
+  <rect x="20" y="220" width="1060" height="30" rx="15" fill="url(#belt)" stroke="#ffd700" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- Moving belt treads -->
+  <g opacity="0.06" fill="#ffd700">
+    <rect x="30" y="225" width="25" height="20" rx="3"><animate attributeName="x" values="30;55;30" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="80" y="225" width="25" height="20" rx="3"><animate attributeName="x" values="80;105;80" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="130" y="225" width="25" height="20" rx="3"><animate attributeName="x" values="130;155;130" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="250" y="225" width="25" height="20" rx="3"><animate attributeName="x" values="250;275;250" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="500" y="225" width="25" height="20" rx="3"><animate attributeName="x" values="500;525;500" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="750" y="225" width="25" height="20" rx="3"><animate attributeName="x" values="750;775;750" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="950" y="225" width="25" height="20" rx="3"><animate attributeName="x" values="950;975;950" dur="1s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <!-- ===== STAGE 1: RAW TEXT ===== -->
+  <g transform="translate(30,60)">
+    <rect width="130" height="140" rx="8" fill="#1a1020" stroke="#f0c8a0" stroke-width="1" opacity="0.4"/>
+    <text x="65" y="18" text-anchor="middle" fill="#f0c8a0" font-size="9" font-weight="600">RAW TEXT</text>
+    <!-- Sheet of text -->
+    <rect x="15" y="30" width="100" height="95" rx="4" fill="#1a1a0a" stroke="#f0c8a0" stroke-width="0.5" opacity="0.5"/>
+    <g font-size="7" fill="#f0c8a0" opacity="0.6">
+      <text x="22" y="45">The cat sat</text>
+      <text x="22" y="56">on the mat</text>
+      <text x="22" y="67">and looked</text>
+      <text x="22" y="78">at the dog</text>
+      <text x="22" y="89">. &lt;EOS&gt;</text>
+    </g>
+    <!-- Particle dropping onto belt -->
+    <circle cx="65" cy="140" r="5" fill="#f0c8a0" opacity="0.6">
+      <animate attributeName="cy" values="130;210;130" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ===== STAGE 2: TOKENIZE (shredder) ===== -->
+  <g transform="translate(200,60)">
+    <rect width="130" height="140" rx="8" fill="#1a1020" stroke="#e05050" stroke-width="1" opacity="0.4"/>
+    <text x="65" y="18" text-anchor="middle" fill="#e05050" font-size="9" font-weight="600">TOKENIZE</text>
+    <text x="65" y="32" text-anchor="middle" fill="#e05050" font-size="6" opacity="0.5">split on spaces</text>
+    <!-- Shredder teeth -->
+    <g transform="translate(15,40)">
+      <rect width="8" height="20" rx="2" fill="#e05050" opacity="0.5"><animate attributeName="y" values="0;3;0" dur="0.3s" repeatCount="indefinite"/></rect>
+      <rect x="15" width="8" height="20" rx="2" fill="#e05050" opacity="0.4"><animate attributeName="y" values="3;0;3" dur="0.3s" repeatCount="indefinite"/></rect>
+      <rect x="30" width="8" height="20" rx="2" fill="#e05050" opacity="0.5"><animate attributeName="y" values="0;3;0" dur="0.3s" repeatCount="indefinite"/></rect>
+      <rect x="45" width="8" height="20" rx="2" fill="#e05050" opacity="0.4"><animate attributeName="y" values="3;0;3" dur="0.3s" repeatCount="indefinite"/></rect>
+      <rect x="60" width="8" height="20" rx="2" fill="#e05050" opacity="0.5"><animate attributeName="y" values="0;3;0" dur="0.3s" repeatCount="indefinite"/></rect>
+      <rect x="75" width="8" height="20" rx="2" fill="#e05050" opacity="0.4"><animate attributeName="y" values="3;0;3" dur="0.3s" repeatCount="indefinite"/></rect>
+      <rect x="90" width="8" height="20" rx="2" fill="#e05050" opacity="0.5"><animate attributeName="y" values="0;3;0" dur="0.3s" repeatCount="indefinite"/></rect>
+    </g>
+    <!-- Shredded tokens falling -->
+    <g font-size="7" fill="#e05050" opacity="0.5">
+      <rect x="15" y="80" width="28" height="12" rx="2" fill="#2a1010"/><text x="29" y="90" text-anchor="middle">The</text>
+      <rect x="48" y="80" width="22" height="12" rx="2" fill="#2a1010"/><text x="59" y="90" text-anchor="middle">cat</text>
+      <rect x="75" y="80" width="22" height="12" rx="2" fill="#2a1010"/><text x="86" y="90" text-anchor="middle">sat</text>
+      <rect x="15" y="98" width="18" height="12" rx="2" fill="#2a1010"/><text x="24" y="108" text-anchor="middle">on</text>
+      <rect x="38" y="98" width="28" height="12" rx="2" fill="#2a1010"/><text x="52" y="108" text-anchor="middle">the</text>
+      <rect x="70" y="98" width="28" height="12" rx="2" fill="#2a1010"/><text x="84" y="108" text-anchor="middle">mat</text>
+    </g>
+  </g>
+
+  <!-- ===== STAGE 3: VOCAB LOOKUP (mold/cast) ===== -->
+  <g transform="translate(380,60)">
+    <rect width="130" height="140" rx="8" fill="#1a1020" stroke="#50e080" stroke-width="1" opacity="0.4"/>
+    <text x="65" y="18" text-anchor="middle" fill="#50e080" font-size="9" font-weight="600">VOCAB LOOKUP</text>
+    <text x="65" y="32" text-anchor="middle" fill="#50e080" font-size="6" opacity="0.5">word → integer ID</text>
+    <!-- Mold blocks -->
+    <g font-size="8" fill="#50e080">
+      <rect x="15" y="45" width="45" height="14" rx="2" fill="#0a1a0a" stroke="#50e080" stroke-width="0.5"/>
+      <text x="37" y="56" text-anchor="middle">The → 42</text>
+      <rect x="65" y="45" width="45" height="14" rx="2" fill="#0a1a0a" stroke="#50e080" stroke-width="0.5"/>
+      <text x="87" y="56" text-anchor="middle">cat → 7</text>
+      <rect x="15" y="65" width="45" height="14" rx="2" fill="#0a1a0a" stroke="#50e080" stroke-width="0.5"/>
+      <text x="37" y="76" text-anchor="middle">sat → 153</text>
+      <rect x="65" y="65" width="45" height="14" rx="2" fill="#0a1a0a" stroke="#50e080" stroke-width="0.5"/>
+      <text x="87" y="76" text-anchor="middle">on → 3</text>
+      <rect x="15" y="85" width="45" height="14" rx="2" fill="#0a1a0a" stroke="#50e080" stroke-width="0.5"/>
+      <text x="37" y="96" text-anchor="middle">the → 1</text>
+      <rect x="65" y="85" width="45" height="14" rx="2" fill="#0a1a0a" stroke="#50e080" stroke-width="0.5"/>
+      <text x="87" y="96" text-anchor="middle">mat → 89</text>
+    </g>
+    <!-- Integer stream -->
+    <g font-size="10" fill="#50e080" opacity="0.6">
+      <text x="30" y="125">42 7 153 3 1 89</text>
+    </g>
+  </g>
+
+  <!-- ===== STAGE 4: REVERSE SOURCE (flipper) ===== -->
+  <g transform="translate(560,60)">
+    <rect width="130" height="140" rx="8" fill="#1a1020" stroke="#a080e0" stroke-width="1" opacity="0.4"/>
+    <text x="65" y="18" text-anchor="middle" fill="#a080e0" font-size="9" font-weight="600">REVERSE</text>
+    <text x="65" y="32" text-anchor="middle" fill="#a080e0" font-size="6" opacity="0.5">flip source order</text>
+    <!-- Before flip -->
+    <g font-size="7" fill="#a080e0" opacity="0.4">
+      <text x="65" y="50" text-anchor="middle">before:</text>
+      <text x="65" y="62" text-anchor="middle">42 7 153 3 1 89 2</text>
+    </g>
+    <!-- Flip arrow -->
+    <path d="M65,70 L65,85" stroke="#a080e0" stroke-width="2" opacity="0.5"/>
+    <path d="M60,80 L65,90 L70,80" fill="#a080e0" opacity="0.5"/>
+    <!-- After flip -->
+    <g font-size="8" fill="#a080e0" opacity="0.7">
+      <text x="65" y="108" text-anchor="middle">after:</text>
+      <text x="65" y="122" text-anchor="middle" font-weight="600">2 89 1 3 153 7 42</text>
+    </g>
+    <!-- Flip animation -->
+    <rect x="15" y="130" width="100" height="3" rx="1" fill="#a080e0" opacity="0.3">
+      <animate attributeName="opacity" values="0.2;0.6;0.2" dur="1.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- ===== STAGE 5: PAD + BATCH (press and tray) ===== -->
+  <g transform="translate(740,60)">
+    <rect width="130" height="140" rx="8" fill="#1a1020" stroke="#e0c050" stroke-width="1" opacity="0.4"/>
+    <text x="65" y="18" text-anchor="middle" fill="#e0c050" font-size="9" font-weight="600">PAD + BATCH</text>
+    <text x="65" y="32" text-anchor="middle" fill="#e0c050" font-size="6" opacity="0.5">uniform length, group by 128</text>
+    <!-- Padding press -->
+    <g transform="translate(10,42)">
+      <!-- Short sequence -->
+      <rect width="60" height="10" rx="2" fill="#2a2a1a" stroke="#e0c050" stroke-width="0.5"/>
+      <rect width="40" height="8" rx="1" fill="#e0c050" opacity="0.4"/>
+      <!-- Long sequence -->
+      <rect y="14" width="60" height="10" rx="2" fill="#2a2a1a" stroke="#e0c050" stroke-width="0.5"/>
+      <rect y="15" width="55" height="8" rx="1" fill="#e0c050" opacity="0.4"/>
+    </g>
+    <!-- After padding — same length -->
+    <g transform="translate(75,42)">
+      <rect width="40" height="10" rx="2" fill="#2a2a1a" stroke="#e0c050" stroke-width="0.5"/>
+      <rect width="30" height="8" rx="1" fill="#e0c050" opacity="0.4"/>
+      <rect width="8" height="8" rx="1" fill="#888" opacity="0.2"/>
+      <rect y="14" width="40" height="10" rx="2" fill="#2a2a1a" stroke="#e0c050" stroke-width="0.5"/>
+      <rect y="15" width="38" height="8" rx="1" fill="#e0c050" opacity="0.4"/>
+      <rect x="38" y="15" width="2" height="8" rx="0" fill="#888" opacity="0.2"/>
+    </g>
+    <!-- Bucketing note -->
+    <text x="65" y="90" text-anchor="middle" fill="#e0c050" font-size="7" opacity="0.5">bucket by length</text>
+    <text x="65" y="102" text-anchor="middle" fill="#e0c050" font-size="7" opacity="0.5">→ 2x speedup</text>
+    <!-- Batch tray -->
+    <g transform="translate(10,110)">
+      <rect width="110" height="20" rx="3" fill="#1a1a0a" stroke="#ffd700" stroke-width="0.5" opacity="0.5"/>
+      <g font-size="5" fill="#ffd700" opacity="0.3">
+        <text x="5" y="13">B×128</text>
+      </g>
+      <text x="55" y="35" text-anchor="middle" fill="#ffd700" font-size="6" opacity="0.4">batch of 128</text>
+    </g>
+  </g>
+
+  <!-- ===== OUTPUT: TENSOR ===== -->
+  <g transform="translate(920,60)">
+    <rect width="140" height="140" rx="8" fill="#1a1020" stroke="#ffd700" stroke-width="1" opacity="0.4"/>
+    <text x="70" y="18" text-anchor="middle" fill="#ffd700" font-size="9" font-weight="600">TENSOR</text>
+    <!-- 3D tensor block -->
+    <g transform="translate(25,30)">
+      <!-- Front face -->
+      <rect width="60" height="70" rx="2" fill="#1a1a0a" stroke="#ffd700" stroke-width="0.8" opacity="0.4"/>
+      <!-- Top face -->
+      <path d="M0,0 L20,-15 L80,-15 L60,0 Z" fill="#1a1a0a" stroke="#ffd700" stroke-width="0.5" opacity="0.3"/>
+      <!-- Right face -->
+      <path d="M60,0 L80,-15 L80,55 L60,70 Z" fill="#1a1a0a" stroke="#ffd700" stroke-width="0.5" opacity="0.25"/>
+      <!-- Dimension labels -->
+      <text x="30" y="40" text-anchor="middle" fill="#ffd700" font-size="7" opacity="0.5">seq_len</text>
+      <text x="30" y="52" text-anchor="middle" fill="#ffd700" font-size="7" opacity="0.5">batch=128</text>
+      <text x="30" y="64" text-anchor="middle" fill="#ffd700" font-size="7" opacity="0.5">vocab</text>
+    </g>
+    <!-- Pulse -->
+    <circle cx="70" cy="80" r="3" fill="#ffd700" opacity="0">
+      <animate attributeName="opacity" values="0;0.5;0" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ===== BELT FLOW ARROWS ===== -->
+  <g stroke="#ffd700" stroke-width="1" opacity="0.2" stroke-dasharray="4,3">
+    <animate attributeName="stroke-dashoffset" from="0" to="-7" dur="0.5s" repeatCount="indefinite"/>
+    <line x1="160" y1="235" x2="200" y2="235"/>
+    <line x1="330" y1="235" x2="380" y2="235"/>
+    <line x1="510" y1="235" x2="560" y2="235"/>
+    <line x1="690" y1="235" x2="740" y2="235"/>
+    <line x1="870" y1="235" x2="920" y2="235"/>
+  </g>
+
+  <!-- ===== BOTTOM: SPECIAL TOKENS ===== -->
+  <g transform="translate(20,290)">
+    <rect width="1060" height="190" rx="10" fill="#0a0810" stroke="#ffd700" stroke-width="0.5" opacity="0.2"/>
+    <text x="530" y="22" text-anchor="middle" fill="#ffd700" font-size="11" font-weight="600" opacity="0.6">Special Tokens &amp; Vocabularies</text>
+
+    <!-- Token table -->
+    <g transform="translate(30,40)">
+      <g font-size="10" opacity="0.7">
+        <rect width="30" height="22" rx="3" fill="#888" opacity="0.2"/><text x="15" y="15" text-anchor="middle" fill="#888">0</text>
+        <text x="40" y="15" fill="#888">PAD — padding, ignored in loss</text>
+      </g>
+      <g font-size="10" opacity="0.7" transform="translate(0,30)">
+        <rect width="30" height="22" rx="3" fill="#50e080" opacity="0.3"/><text x="15" y="15" text-anchor="middle" fill="#50e080">1</text>
+        <text x="40" y="15" fill="#50e080">SOS — start of sentence, decoder input begins here</text>
+      </g>
+      <g font-size="10" opacity="0.7" transform="translate(0,60)">
+        <rect width="30" height="22" rx="3" fill="#ffd700" opacity="0.3"/><text x="15" y="15" text-anchor="middle" fill="#ffd700">2</text>
+        <text x="40" y="15" fill="#ffd700">EOS — end of sentence, decoder stops when it produces this</text>
+      </g>
+      <g font-size="10" opacity="0.7" transform="translate(0,90)">
+        <rect width="30" height="22" rx="3" fill="#e05050" opacity="0.3"/><text x="15" y="15" text-anchor="middle" fill="#e05050">3</text>
+        <text x="40" y="15" fill="#e05050">UNK — unknown word, not in vocabulary</text>
+      </g>
+    </g>
+
+    <!-- Vocab sizes -->
+    <g transform="translate(600,40)">
+      <text x="0" y="0" fill="#c4607a" font-size="11" font-weight="600" opacity="0.7">Source: English</text>
+      <text x="0" y="20" fill="#c4607a" font-size="20" font-weight="700">160,000</text>
+      <text x="0" y="35" fill="#c4607a" font-size="8" opacity="0.4">word types</text>
+
+      <text x="0" y="65" fill="#6090c4" font-size="11" font-weight="600" opacity="0.7">Target: French</text>
+      <text x="0" y="85" fill="#6090c4" font-size="20" font-weight="700">80,000</text>
+      <text x="0" y="100" fill="#6090c4" font-size="8" opacity="0.4">word types</text>
+
+      <text x="0" y="130" fill="#ffd700" font-size="8" opacity="0.4">Separate vocabularies. Separate embeddings. No shared weights.</text>
+    </g>
+  </g>
+</svg>

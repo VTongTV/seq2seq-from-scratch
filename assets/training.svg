@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 580" font-family="system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0e0b16"/><stop offset="100%" stop-color="#080610"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="blobGrad" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#e05050"/><stop offset="60%" stop-color="#a03030"/><stop offset="100%" stop-color="#601010"/></radialGradient>
+    <radialGradient id="clampedGrad" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffd700"/><stop offset="60%" stop-color="#cc9900"/><stop offset="100%" stop-color="#806000"/></radialGradient>
+  </defs>
+
+  <rect width="1050" height="580" fill="url(#bg)"/>
+
+  <!-- ===== LEFT PANEL: LR METRONOME ===== -->
+  <g transform="translate(20,20)">
+    <rect width="490" height="540" rx="12" fill="#0d0a14" stroke="#ffd700" stroke-width="0.5" opacity="0.3"/>
+    <text x="245" y="28" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="600" opacity="0.8">Learning Rate — Metronome That Slows Down</text>
+
+    <!-- The metronome arm pivot point -->
+    <g transform="translate(245,380)">
+      <!-- Arc showing the swing range -->
+      <path d="M-120,-200 A200,200 0 0,1 120,-200" fill="none" stroke="#ffd700" stroke-width="0.5" opacity="0.15"/>
+
+      <!-- Epoch tick marks on the arc -->
+      <g font-size="7" fill="#ffd700" opacity="0.4" text-anchor="middle">
+        <!-- Epoch 0 at far left -->
+        <line x1="-113" y1="-162" x2="-107" y2="-157" stroke="#ffd700" stroke-width="1"/>
+        <text x="-120" y="-155">ep 0</text>
+        <!-- Epoch 5 at top center (where decay starts) -->
+        <line x1="0" y1="-200" x2="0" y2="-192" stroke="#e0c050" stroke-width="1.5"/>
+        <text x="0" y="-205" fill="#e0c050" font-weight="600" font-size="8">ep 5 — decay starts</text>
+        <!-- Epoch 7.5 at far right -->
+        <line x1="113" y1="-162" x2="107" y2="-157" stroke="#ffd700" stroke-width="1"/>
+        <text x="120" y="-155">ep 7.5</text>
+      </g>
+
+      <!-- Pivot dot -->
+      <circle r="5" fill="#ffd700" opacity="0.8"/>
+
+      <!-- The pendulum arm — swings right then decelerates -->
+      <!-- Phase 1: full swing (epochs 0-5) -->
+      <line x1="0" y1="0" x2="0" y2="-180" stroke="#ffd700" stroke-width="3" stroke-linecap="round" opacity="0.7">
+        <animateTransform attributeName="transform" type="rotate" values="-35;35;-35" dur="1.5s" repeatCount="indefinite"/>
+      </line>
+      <!-- Pendulum bob -->
+      <circle cx="0" cy="-180" r="10" fill="#ffd700" opacity="0.8" filter="url(#glow)">
+        <animateTransform attributeName="transform" type="rotate" values="-35;35;-35" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Ghost arm showing deceleration (offset, dimmer) -->
+      <line x1="0" y1="0" x2="0" y2="-180" stroke="#ffd700" stroke-width="2" stroke-linecap="round" opacity="0.15">
+        <animateTransform attributeName="transform" type="rotate" values="-15;15;-15" dur="1.5s" repeatCount="indefinite"/>
+      </line>
+      <circle cx="0" cy="-180" r="7" fill="#ffd700" opacity="0.15">
+        <animateTransform attributeName="transform" type="rotate" values="-15;15;-15" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Labels -->
+      <text x="-100" y="30" fill="#ffd700" font-size="8" opacity="0.6">lr = 0.7 (fixed)</text>
+      <text x="50" y="30" fill="#e0c050" font-size="8" opacity="0.6">lr halves every ½ epoch</text>
+    </g>
+
+    <!-- LR timeline bar at bottom -->
+    <g transform="translate(30,430)">
+      <rect width="430" height="30" rx="4" fill="#1a1020" stroke="#ffd700" stroke-width="0.5" opacity="0.3"/>
+      <!-- Filled portion (constant lr) -->
+      <rect width="286" height="28" rx="3" fill="#ffd700" opacity="0.15"/>
+      <text x="143" y="19" text-anchor="middle" fill="#ffd700" font-size="8" opacity="0.7">lr = 0.7</text>
+      <!-- Decaying portion (steps getting smaller) -->
+      <g transform="translate(286,0)">
+        <rect width="40" height="28" rx="0" fill="#cc9900" opacity="0.12"/>
+        <rect x="40" width="30" height="28" rx="0" fill="#cc9900" opacity="0.09"/>
+        <rect x="70" width="20" height="28" rx="0" fill="#cc9900" opacity="0.07"/>
+        <rect x="90" width="15" height="28" rx="0" fill="#cc9900" opacity="0.05"/>
+        <rect x="105" width="10" height="28" rx="0" fill="#cc9900" opacity="0.03"/>
+        <text x="70" y="19" text-anchor="middle" fill="#e0c050" font-size="7" opacity="0.6">÷2 each ½ epoch</text>
+      </g>
+      <text x="0" y="45" fill="#ffd700" font-size="7" opacity="0.4">epoch 0</text>
+      <text x="286" y="45" fill="#e0c050" font-size="7" opacity="0.5">epoch 5</text>
+      <text x="430" y="45" fill="#ffd700" font-size="7" opacity="0.4">epoch 7.5</text>
+    </g>
+
+    <!-- Formula -->
+    <text x="245" y="500" text-anchor="middle" fill="#ffd700" font-size="9" opacity="0.5">lr = 0.7 for epochs 0–5, then lr × 0.5^(t/0.5)</text>
+    <text x="245" y="518" text-anchor="middle" fill="#ffd700" font-size="8" opacity="0.35">SGD, no momentum, batch size 128</text>
+  </g>
+
+  <!-- ===== RIGHT PANEL: GRADIENT CLIP PRESSURE VALVE ===== -->
+  <g transform="translate(540,20)">
+    <rect width="490" height="540" rx="12" fill="#0d0a14" stroke="#ffd700" stroke-width="0.5" opacity="0.3"/>
+    <text x="245" y="28" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="600" opacity="0.8">Gradient Clipping — Pressure Valve at Norm = 5</text>
+
+    <!-- The norm circle (threshold) -->
+    <g transform="translate(245,270)">
+      <!-- Norm=5 circle (the clamp boundary) -->
+      <circle r="90" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="8,4" opacity="0.4">
+        <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="0" y="-95" text-anchor="middle" fill="#ffd700" font-size="9" font-weight="600" opacity="0.6">‖g‖ = 5</text>
+
+      <!-- The gradient blob — grows, gets clamped, shrinks back -->
+      <!-- Blob cycle: small → grows past circle → clamped → small again -->
+      <ellipse rx="30" ry="30" fill="url(#blobGrad)" opacity="0.6">
+        <animate attributeName="rx" values="20;60;110;90;60;20;20" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="20;60;110;90;60;20;20" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="fill" values="#e05050;#e05050;#e05050;#ffd700;#ffd700;#50e080;#e05050" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0.5;0.7;0.8;0.6;0.3;0.3" dur="5s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Clamp ring — appears when blob exceeds norm 5 -->
+      <circle r="90" fill="none" stroke="#ffd700" stroke-width="3" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.8;0.5;0;0" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="90;90;90;90;90;90;90" dur="5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Sparks when clamping -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;0.5;0;0" dur="5s" repeatCount="indefinite"/>
+        <line x1="-85" y1="-30" x2="-110" y2="-50" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="80" y1="-40" x2="105" y2="-60" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="-60" y1="70" x2="-80" y2="90" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="50" y1="75" x2="70" y2="95" stroke="#ffd700" stroke-width="1.5"/>
+      </g>
+
+      <!-- Phase labels -->
+      <text x="0" y="0" text-anchor="middle" fill="#fff" font-size="10" font-weight="600" opacity="0.7">‖g‖</text>
+
+      <!-- Arrow showing clamping direction -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;0.8;0.5;0;0" dur="5s" repeatCount="indefinite"/>
+        <line x1="0" y1="-100" x2="0" y2="-92" stroke="#ffd700" stroke-width="2"/>
+        <text x="0" y="-108" text-anchor="middle" fill="#ffd700" font-size="8" font-weight="600">CLAMPED</text>
+      </g>
+    </g>
+
+    <!-- Pressure gauge below -->
+    <g transform="translate(80,410)">
+      <rect width="330" height="100" rx="8" fill="#0a0810" opacity="0.5" stroke="#ffd700" stroke-width="0.5"/>
+      <text x="165" y="18" text-anchor="middle" fill="#ffd700" font-size="9" font-weight="600">NORM METER</text>
+
+      <!-- Gauge bar -->
+      <rect x="20" y="30" width="290" height="20" rx="4" fill="#1a1020"/>
+      <!-- Green zone (0-5) -->
+      <rect x="20" y="30" width="145" height="20" rx="4" fill="#50e080" opacity="0.2"/>
+      <!-- Red zone (>5) -->
+      <rect x="165" y="30" width="145" height="20" rx="4" fill="#e05050" opacity="0.15"/>
+      <text x="92" y="44" text-anchor="middle" fill="#50e080" font-size="7">safe</text>
+      <text x="237" y="44" text-anchor="middle" fill="#e05050" font-size="7">clip!</text>
+
+      <!-- Moving needle -->
+      <rect x="20" y="28" width="4" height="24" rx="2" fill="#ffd700" opacity="0.8">
+        <animate attributeName="x" values="20;80;200;165;100;20;20" dur="5s" repeatCount="indefinite"/>
+      </rect>
+
+      <!-- Scale labels -->
+      <text x="20" y="65" fill="#ffd700" font-size="7" opacity="0.4">0</text>
+      <text x="92" y="65" fill="#50e080" font-size="7" opacity="0.5">2.5</text>
+      <text x="165" y="65" fill="#ffd700" font-size="7" opacity="0.5" font-weight="600">5</text>
+      <text x="240" y="65" fill="#e05050" font-size="7" opacity="0.5">7.5</text>
+      <text x="308" y="65" fill="#e05050" font-size="7" opacity="0.4">10</text>
+
+      <!-- Formula -->
+      <text x="165" y="85" text-anchor="middle" fill="#ffd700" font-size="8" opacity="0.4">if ‖g/128‖₂ > 5:  g = 5·g / ‖g/128‖₂</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0e0b16"/><stop offset="100%" stop-color="#080610"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect width="1000" height="600" fill="url(#bg)"/>
+  <text x="500" y="28" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="600" opacity="0.8">Ensemble of 5 — Averaging Log-Probabilities Smooths the Signal</text>
+
+  <!-- 5 wave tracks, each with a different colored sine wave -->
+  <!-- Model 1 -->
+  <g transform="translate(30,60)">
+    <rect width="600" height="70" rx="6" fill="#0d0a14" stroke="#e05050" stroke-width="0.5" opacity="0.3"/>
+    <text x="-5" y="40" text-anchor="end" fill="#e05050" font-size="9" font-weight="600">LSTM 1</text>
+    <path d="M10,35 Q30,10 50,35 Q70,60 90,35 Q110,10 130,35 Q150,55 170,35 Q190,15 210,35 Q230,50 250,35 Q270,20 290,35 Q310,55 330,35 Q350,10 370,35 Q390,60 410,35 Q430,15 450,35 Q470,50 490,35 Q510,20 530,35 Q550,50 570,35 Q590,20 600,35" fill="none" stroke="#e05050" stroke-width="1.5" opacity="0.5">
+      <animate attributeName="d" values="M10,35 Q30,10 50,35 Q70,60 90,35 Q110,10 130,35 Q150,55 170,35 Q190,15 210,35 Q230,50 250,35 Q270,20 290,35 Q310,55 330,35 Q350,10 370,35 Q390,60 410,35 Q430,15 450,35 Q470,50 490,35 Q510,20 530,35 Q550,50 570,35 Q590,20 600,35;M10,35 Q30,60 50,35 Q70,10 90,35 Q110,55 130,35 Q150,15 170,35 Q190,50 210,35 Q230,20 250,35 Q270,55 290,35 Q310,10 330,35 Q350,60 370,35 Q390,15 410,35 Q430,55 450,35 Q470,20 490,35 Q510,55 530,35 Q550,15 570,35 Q590,55 600,35;M10,35 Q30,10 50,35 Q70,60 90,35 Q110,10 130,35 Q150,55 170,35 Q190,15 210,35 Q230,50 250,35 Q270,20 290,35 Q310,55 330,35 Q350,10 370,35 Q390,60 410,35 Q430,15 450,35 Q470,50 490,35 Q510,20 530,35 Q550,50 570,35 Q590,20 600,35" dur="3s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Model 2 -->
+  <g transform="translate(30,140)">
+    <rect width="600" height="70" rx="6" fill="#0d0a14" stroke="#50e080" stroke-width="0.5" opacity="0.3"/>
+    <text x="-5" y="40" text-anchor="end" fill="#50e080" font-size="9" font-weight="600">LSTM 2</text>
+    <path d="M10,35 Q30,15 50,35 Q70,50 90,35 Q110,20 130,35 Q150,55 170,35 Q190,10 210,35 Q230,60 250,35 Q270,10 290,35 Q310,55 330,35 Q350,20 370,35 Q390,50 410,35 Q430,15 450,35 Q470,55 490,35 Q510,10 530,35 Q550,60 570,35 Q590,15 600,35" fill="none" stroke="#50e080" stroke-width="1.5" opacity="0.5">
+      <animate attributeName="d" values="M10,35 Q30,15 50,35 Q70,50 90,35 Q110,20 130,35 Q150,55 170,35 Q190,10 210,35 Q230,60 250,35 Q270,10 290,35 Q310,55 330,35 Q350,20 370,35 Q390,50 410,35 Q430,15 450,35 Q470,55 490,35 Q510,10 530,35 Q550,60 570,35 Q590,15 600,35;M10,35 Q30,55 50,35 Q70,15 90,35 Q110,55 130,35 Q150,10 170,35 Q190,50 210,35 Q230,20 250,35 Q270,50 290,35 Q310,15 330,35 Q350,55 370,35 Q390,10 410,35 Q430,50 450,35 Q470,15 490,35 Q510,55 530,35 Q550,15 570,35 Q590,55 600,35;M10,35 Q30,15 50,35 Q70,50 90,35 Q110,20 130,35 Q150,55 170,35 Q190,10 210,35 Q230,60 250,35 Q270,10 290,35 Q310,55 330,35 Q350,20 370,35 Q390,50 410,35 Q430,15 450,35 Q470,55 490,35 Q510,10 530,35 Q550,60 570,35 Q590,15 600,35" dur="3.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Model 3 -->
+  <g transform="translate(30,220)">
+    <rect width="600" height="70" rx="6" fill="#0d0a14" stroke="#a080e0" stroke-width="0.5" opacity="0.3"/>
+    <text x="-5" y="40" text-anchor="end" fill="#a080e0" font-size="9" font-weight="600">LSTM 3</text>
+    <path d="M10,35 Q30,20 50,35 Q70,55 90,35 Q110,10 130,35 Q150,50 170,35 Q190,20 210,35 Q230,55 250,35 Q270,15 290,35 Q310,50 330,35 Q350,20 370,35 Q390,55 410,35 Q430,15 450,35 Q470,50 490,35 Q510,20 530,35 Q550,55 570,35 Q590,15 600,35" fill="none" stroke="#a080e0" stroke-width="1.5" opacity="0.5">
+      <animate attributeName="d" values="M10,35 Q30,20 50,35 Q70,55 90,35 Q110,10 130,35 Q150,50 170,35 Q190,20 210,35 Q230,55 250,35 Q270,15 290,35 Q310,50 330,35 Q350,20 370,35 Q390,55 410,35 Q430,15 450,35 Q470,50 490,35 Q510,20 530,35 Q550,55 570,35 Q590,15 600,35;M10,35 Q30,50 50,35 Q70,15 90,35 Q110,55 130,35 Q150,20 170,35 Q190,55 210,35 Q230,15 250,35 Q270,50 290,35 Q310,20 330,35 Q350,50 370,35 Q390,15 410,35 Q430,55 450,35 Q470,20 490,35 Q510,50 530,35 Q550,15 570,35 Q590,50 600,35;M10,35 Q30,20 50,35 Q70,55 90,35 Q110,10 130,35 Q150,50 170,35 Q190,20 210,35 Q230,55 250,35 Q270,15 290,35 Q310,50 330,35 Q350,20 370,35 Q390,55 410,35 Q430,15 450,35 Q470,50 490,35 Q510,20 530,35 Q550,55 570,35 Q590,15 600,35" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Model 4 -->
+  <g transform="translate(30,300)">
+    <rect width="600" height="70" rx="6" fill="#0d0a14" stroke="#e0c050" stroke-width="0.5" opacity="0.3"/>
+    <text x="-5" y="40" text-anchor="end" fill="#e0c050" font-size="9" font-weight="600">LSTM 4</text>
+    <path d="M10,35 Q30,55 50,35 Q70,15 90,35 Q110,50 130,35 Q150,20 170,35 Q190,55 210,35 Q230,10 250,35 Q270,55 290,35 Q310,15 330,35 Q350,50 370,35 Q390,20 410,35 Q430,55 450,35 Q470,10 490,35 Q510,55 530,35 Q550,20 570,35 Q590,50 600,35" fill="none" stroke="#e0c050" stroke-width="1.5" opacity="0.5">
+      <animate attributeName="d" values="M10,35 Q30,55 50,35 Q70,15 90,35 Q110,50 130,35 Q150,20 170,35 Q190,55 210,35 Q230,10 250,35 Q270,55 290,35 Q310,15 330,35 Q350,50 370,35 Q390,20 410,35 Q430,55 450,35 Q470,10 490,35 Q510,55 530,35 Q550,20 570,35 Q590,50 600,35;M10,35 Q30,15 50,35 Q70,55 90,35 Q110,20 130,35 Q150,50 170,35 Q190,15 210,35 Q230,55 250,35 Q270,20 290,35 Q310,50 330,35 Q350,15 370,35 Q390,55 410,35 Q430,20 450,35 Q470,50 490,35 Q510,15 530,35 Q550,50 570,35 Q590,20 600,35;M10,35 Q30,55 50,35 Q70,15 90,35 Q110,50 130,35 Q150,20 170,35 Q190,55 210,35 Q230,10 250,35 Q270,55 290,35 Q310,15 330,35 Q350,50 370,35 Q390,20 410,35 Q430,55 450,35 Q470,10 490,35 Q510,55 530,35 Q550,20 570,35 Q590,50 600,35" dur="2.8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Model 5 -->
+  <g transform="translate(30,380)">
+    <rect width="600" height="70" rx="6" fill="#0d0a14" stroke="#6090c4" stroke-width="0.5" opacity="0.3"/>
+    <text x="-5" y="40" text-anchor="end" fill="#6090c4" font-size="9" font-weight="600">LSTM 5</text>
+    <path d="M10,35 Q30,10 50,35 Q70,55 90,35 Q110,20 130,35 Q150,55 170,35 Q190,10 210,35 Q230,50 250,35 Q270,15 290,35 Q310,55 330,35 Q350,10 370,35 Q390,50 410,35 Q430,20 450,35 Q470,55 490,35 Q510,15 530,35 Q550,50 570,35 Q590,20 600,35" fill="none" stroke="#6090c4" stroke-width="1.5" opacity="0.5">
+      <animate attributeName="d" values="M10,35 Q30,10 50,35 Q70,55 90,35 Q110,20 130,35 Q150,55 170,35 Q190,10 210,35 Q230,50 250,35 Q270,15 290,35 Q310,55 330,35 Q350,10 370,35 Q390,50 410,35 Q430,20 450,35 Q470,55 490,35 Q510,15 530,35 Q550,50 570,35 Q590,20 600,35;M10,35 Q30,55 50,35 Q70,15 90,35 Q110,50 130,35 Q150,10 170,35 Q190,55 210,35 Q230,15 250,35 Q270,50 290,35 Q310,10 330,35 Q350,55 370,35 Q390,15 410,35 Q430,50 450,35 Q470,10 490,35 Q510,55 530,35 Q550,15 570,35 Q590,50 600,35;M10,35 Q30,10 50,35 Q70,55 90,35 Q110,20 130,35 Q150,55 170,35 Q190,10 210,35 Q230,50 250,35 Q270,15 290,35 Q310,55 330,35 Q350,10 370,35 Q390,50 410,35 Q430,20 450,35 Q470,55 490,35 Q510,15 530,35 Q550,50 570,35 Q590,20 600,35" dur="3.3s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Arrow pointing down to mixer -->
+  <g transform="translate(330,460)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffd700" font-size="20" opacity="0.5">⬇</text>
+    <text x="0" y="16" text-anchor="middle" fill="#ffd700" font-size="8" opacity="0.4">average log P</text>
+  </g>
+
+  <!-- ===== ENSEMBLE OUTPUT — smoother wave ===== -->
+  <g transform="translate(30,490)">
+    <rect width="600" height="80" rx="8" fill="#0d0a14" stroke="#ffd700" stroke-width="1" opacity="0.5"/>
+    <text x="-5" y="45" text-anchor="end" fill="#ffd700" font-size="9" font-weight="600">ENSEMBLE</text>
+
+    <!-- The averaged wave — smoother, more confident peaks -->
+    <path d="M10,40 Q30,25 50,40 Q70,50 90,40 Q110,28 130,40 Q150,48 170,40 Q190,30 210,40 Q230,48 250,40 Q270,30 290,40 Q310,48 330,40 Q350,28 370,40 Q390,50 410,40 Q430,30 450,40 Q470,48 490,40 Q510,30 530,40 Q550,48 570,40 Q590,30 600,40" fill="none" stroke="#ffd700" stroke-width="2.5" opacity="0.8" filter="url(#glow)">
+      <animate attributeName="d" values="M10,40 Q30,25 50,40 Q70,50 90,40 Q110,28 130,40 Q150,48 170,40 Q190,30 210,40 Q230,48 250,40 Q270,30 290,40 Q310,48 330,40 Q350,28 370,40 Q390,50 410,40 Q430,30 450,40 Q470,48 490,40 Q510,30 530,40 Q550,48 570,40 Q590,30 600,40;M10,40 Q30,48 50,40 Q70,28 90,40 Q110,48 130,40 Q150,30 170,40 Q190,48 210,40 Q230,30 250,40 Q270,48 290,40 Q310,28 330,40 Q350,48 370,40 Q390,30 410,40 Q430,48 450,40 Q470,30 490,40 Q510,48 530,40 Q550,30 570,40 Q590,48 600,40;M10,40 Q30,25 50,40 Q70,50 90,40 Q110,28 130,40 Q150,48 170,40 Q190,30 210,40 Q230,48 250,40 Q270,30 290,40 Q310,48 330,40 Q350,28 370,40 Q390,50 410,40 Q430,30 450,40 Q470,48 490,40 Q510,30 530,40 Q550,48 570,40 Q590,30 600,40" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <text x="300" y="70" text-anchor="middle" fill="#ffd700" font-size="8" opacity="0.4">smoother — noise cancels, signal reinforces</text>
+  </g>
+
+  <!-- ===== RIGHT SIDE: NUMBERS ===== -->
+  <g transform="translate(670,60)">
+    <rect width="300" height="510" rx="10" fill="#0d0a14" stroke="#ffd700" stroke-width="0.5" opacity="0.2"/>
+    <text x="150" y="22" text-anchor="middle" fill="#ffd700" font-size="11" font-weight="600">Paper Results (WMT14 En→Fr)</text>
+
+    <!-- Single model -->
+    <g transform="translate(20,45)">
+      <text x="0" y="0" fill="#c4607a" font-size="9" font-weight="600">Single reversed LSTM</text>
+      <g transform="translate(0,15)">
+        <rect width="200" height="16" rx="3" fill="#1a1020" stroke="#c4607a" stroke-width="0.5"/>
+        <rect width="148" height="14" rx="2" fill="#c4607a" opacity="0.4">
+          <animate attributeName="width" from="0" to="148" dur="1.5s" fill="freeze"/>
+        </rect>
+        <text x="5" y="12" fill="#fff" font-size="8">beam 12</text>
+        <text x="210" y="12" fill="#c4607a" font-size="10" font-weight="600">30.59</text>
+      </g>
+    </g>
+
+    <!-- Ensemble of 5 -->
+    <g transform="translate(20,105)">
+      <text x="0" y="0" fill="#ffd700" font-size="9" font-weight="600">Ensemble of 5 reversed LSTMs</text>
+      <g transform="translate(0,15)">
+        <rect width="200" height="16" rx="3" fill="#1a1a0a" stroke="#ffd700" stroke-width="0.5"/>
+        <rect width="170" height="14" rx="2" fill="#ffd700" opacity="0.3">
+          <animate attributeName="width" from="0" to="170" dur="2s" fill="freeze"/>
+        </rect>
+        <text x="5" y="12" fill="#0e0b16" font-size="8" font-weight="600">beam 1</text>
+        <text x="210" y="12" fill="#ffd700" font-size="10" font-weight="600">33.00</text>
+      </g>
+      <g transform="translate(0,35)">
+        <rect width="200" height="16" rx="3" fill="#1a1a0a" stroke="#ffd700" stroke-width="0.5"/>
+        <rect width="178" height="14" rx="2" fill="#ffd700" opacity="0.4">
+          <animate attributeName="width" from="0" to="178" dur="2.2s" fill="freeze"/>
+        </rect>
+        <text x="5" y="12" fill="#0e0b16" font-size="8" font-weight="600">beam 2</text>
+        <text x="210" y="12" fill="#ffd700" font-size="10" font-weight="600">34.50</text>
+      </g>
+      <g transform="translate(0,55)">
+        <rect width="200" height="16" rx="3" fill="#1a1a0a" stroke="#ffd700" stroke-width="0.8"/>
+        <rect width="185" height="14" rx="2" fill="#ffd700" opacity="0.5">
+          <animate attributeName="width" from="0" to="185" dur="2.5s" fill="freeze"/>
+        </rect>
+        <text x="5" y="12" fill="#0e0b16" font-size="8" font-weight="700">beam 12</text>
+        <text x="210" y="12" fill="#ffd700" font-size="11" font-weight="700">34.81</text>
+      </g>
+    </g>
+
+    <!-- N-best rescoring -->
+    <g transform="translate(20,245)">
+      <text x="0" y="0" fill="#50e080" font-size="9" font-weight="600">N-best Rescoring</text>
+      <g transform="translate(0,15)">
+        <rect width="200" height="16" rx="3" fill="#0a1a0a" stroke="#50e080" stroke-width="0.5"/>
+        <rect width="190" height="14" rx="2" fill="#50e080" opacity="0.35">
+          <animate attributeName="width" from="0" to="190" dur="2.8s" fill="freeze"/>
+        </rect>
+        <text x="5" y="12" fill="#fff" font-size="8">5 reversed LSTMs</text>
+        <text x="210" y="12" fill="#50e080" font-size="11" font-weight="700">36.5</text>
+      </g>
+    </g>
+
+    <!-- How it works -->
+    <g transform="translate(20,320)">
+      <rect width="260" height="170" rx="6" fill="#0a0810" stroke="#ffd700" stroke-width="0.5" opacity="0.2"/>
+      <text x="130" y="18" text-anchor="middle" fill="#ffd700" font-size="9" font-weight="600">How Ensemble Decoding Works</text>
+      <text x="10" y="38" fill="#888" font-size="8">Each LSTM gets different random init</text>
+      <text x="10" y="52" fill="#888" font-size="8">and different minibatch order.</text>
+      <text x="10" y="72" fill="#888" font-size="8">At each decoder step:</text>
+      <text x="10" y="88" fill="#e05050" font-size="8">  log P₁(word) from LSTM 1</text>
+      <text x="10" y="102" fill="#50e080" font-size="8">  log P₂(word) from LSTM 2</text>
+      <text x="10" y="116" fill="#888" font-size="8">  ...</text>
+      <text x="10" y="130" fill="#6090c4" font-size="8">  log P₅(word) from LSTM 5</text>
+      <text x="10" y="150" fill="#ffd700" font-size="9" font-weight="600">  result = (1/5) × Σ log Pᵢ</text>
+      <text x="10" y="165" fill="#ffd700" font-size="7" opacity="0.4">noise cancels, signal reinforces</text>
+    </g>
+  </g>
+</svg>

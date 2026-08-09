@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0e0b16"/><stop offset="100%" stop-color="#080610"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect width="1000" height="500" fill="url(#bg)"/>
+  <text x="500" y="28" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="600" opacity="0.8">Context Vector Transfer — Encoder's Final State Becomes Decoder's Initial State</text>
+
+  <!-- ===== ENCODER CHAMBER ===== -->
+  <g transform="translate(40,60)">
+    <rect width="260" height="390" rx="12" fill="#1e1028" stroke="#c4607a" stroke-width="1.5" opacity="0.4"/>
+    <text x="130" y="25" text-anchor="middle" fill="#c4607a" font-size="12" font-weight="600">ENCODER</text>
+    <text x="130" y="40" text-anchor="middle" fill="#c4607a" font-size="8" opacity="0.5">final hidden state</text>
+
+    <!-- 8 bars: h4, c4, h3, c3, h2, c2, h1, c1 -->
+    <!-- Each bar is 1000 wide, represented by brightness -->
+    <g transform="translate(30,60)">
+      <rect width="200" height="35" rx="5" fill="#c4607a" opacity="0.7" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2s" begin="0s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="22" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">h⁴ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="42" width="200" height="35" rx="5" fill="#e8a0b4" opacity="0.6" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" begin="0.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="64" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c⁴ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="84" width="200" height="35" rx="5" fill="#c4607a" opacity="0.55" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.35;0.75;0.35" dur="2s" begin="0.4s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="106" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">h³ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="126" width="200" height="35" rx="5" fill="#e8a0b4" opacity="0.5" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="148" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c³ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="168" width="200" height="35" rx="5" fill="#c4607a" opacity="0.45" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.3;0.65;0.3" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="190" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">h² ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="210" width="200" height="35" rx="5" fill="#e8a0b4" opacity="0.4" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.25;0.6;0.25" dur="2s" begin="1s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="232" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c² ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="252" width="200" height="35" rx="5" fill="#c4607a" opacity="0.35" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.2;0.55;0.2" dur="2s" begin="1.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="274" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">h¹ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="294" width="200" height="35" rx="5" fill="#e8a0b4" opacity="0.3" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" begin="1.4s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="316" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c¹ ∈ ℝ¹⁰⁰⁰</text>
+    </g>
+  </g>
+
+  <!-- ===== TRANSFER ZONE — bars slide across ===== -->
+  <g transform="translate(320,120)">
+    <!-- Transfer track -->
+    <rect width="360" height="280" rx="8" fill="#0d0a14" stroke="#ffd700" stroke-width="0.5" opacity="0.15"/>
+
+    <!-- Animated bars sliding from left to right -->
+    <!-- h4 -->
+    <rect width="50" height="28" rx="5" fill="#c4607a" opacity="0.7" filter="url(#glow)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#c4607a;#ffd700;#6090c4;#c4607a" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <text y="19" fill="#fff" font-size="7" font-weight="600" opacity="0.8">h⁴</text>
+
+    <!-- c4 -->
+    <rect y="35" width="50" height="28" rx="5" fill="#e8a0b4" opacity="0.6">
+      <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" dur="8s" begin="0.4s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#e8a0b4;#ffd700;#a0c8e8;#e8a0b4" dur="8s" begin="0.4s" repeatCount="indefinite"/>
+    </rect>
+    <text y="54" fill="#fff" font-size="7" font-weight="600" opacity="0.7">c⁴</text>
+
+    <!-- h3 -->
+    <rect y="70" width="50" height="28" rx="5" fill="#c4607a" opacity="0.55">
+      <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" dur="8s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#c4607a;#ffd700;#6090c4;#c4607a" dur="8s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+    <text y="89" fill="#fff" font-size="7" font-weight="600" opacity="0.6">h³</text>
+
+    <!-- c3 -->
+    <rect y="105" width="50" height="28" rx="5" fill="#e8a0b4" opacity="0.5">
+      <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" dur="8s" begin="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#e8a0b4;#ffd700;#a0c8e8;#e8a0b4" dur="8s" begin="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <text y="124" fill="#fff" font-size="7" font-weight="600" opacity="0.5">c³</text>
+
+    <!-- h2 -->
+    <rect y="140" width="50" height="28" rx="5" fill="#c4607a" opacity="0.45">
+      <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" dur="8s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#c4607a;#ffd700;#6090c4;#c4607a" dur="8s" begin="1.6s" repeatCount="indefinite"/>
+    </rect>
+    <text y="159" fill="#fff" font-size="7" font-weight="600" opacity="0.5">h²</text>
+
+    <!-- c2 -->
+    <rect y="175" width="50" height="28" rx="5" fill="#e8a0b4" opacity="0.4">
+      <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" dur="8s" begin="2s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#e8a0b4;#ffd700;#a0c8e8;#e8a0b4" dur="8s" begin="2s" repeatCount="indefinite"/>
+    </rect>
+    <text y="194" fill="#fff" font-size="7" font-weight="600" opacity="0.4">c²</text>
+
+    <!-- h1 -->
+    <rect y="210" width="50" height="28" rx="5" fill="#c4607a" opacity="0.35">
+      <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" dur="8s" begin="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#c4607a;#ffd700;#6090c4;#c4607a" dur="8s" begin="2.4s" repeatCount="indefinite"/>
+    </rect>
+    <text y="229" fill="#fff" font-size="7" font-weight="600" opacity="0.4">h¹</text>
+
+    <!-- c1 -->
+    <rect y="245" width="50" height="28" rx="5" fill="#e8a0b4" opacity="0.3">
+      <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" dur="8s" begin="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#e8a0b4;#ffd700;#a0c8e8;#e8a0b4" dur="8s" begin="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <text y="264" fill="#fff" font-size="7" font-weight="600" opacity="0.3">c¹</text>
+  </g>
+
+  <!-- ===== DECODER CHAMBER ===== -->
+  <g transform="translate(700,60)">
+    <rect width="260" height="390" rx="12" fill="#101828" stroke="#6090c4" stroke-width="1.5" opacity="0.4"/>
+    <text x="130" y="25" text-anchor="middle" fill="#6090c4" font-size="12" font-weight="600">DECODER</text>
+    <text x="130" y="40" text-anchor="middle" fill="#6090c4" font-size="8" opacity="0.5">initial hidden state</text>
+
+    <!-- 8 bars — same layout, blue colored -->
+    <g transform="translate(30,60)">
+      <rect width="200" height="35" rx="5" fill="#6090c4" opacity="0.7" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2s" begin="0s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="22" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">h⁴ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="42" width="200" height="35" rx="5" fill="#a0c8e8" opacity="0.6" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" begin="0.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="64" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c⁴ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="84" width="200" height="35" rx="5" fill="#6090c4" opacity="0.55" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.35;0.75;0.35" dur="2s" begin="0.4s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="106" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">h³ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="126" width="200" height="35" rx="5" fill="#a0c8e8" opacity="0.5" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="148" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c³ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="168" width="200" height="35" rx="5" fill="#6090c4" opacity="0.45" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.3;0.65;0.3" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="190" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">h² ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="210" width="200" height="35" rx="5" fill="#a0c8e8" opacity="0.4" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.25;0.6;0.25" dur="2s" begin="1s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="232" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c² ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="252" width="200" height="35" rx="5" fill="#6090c4" opacity="0.35" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.2;0.55;0.2" dur="2s" begin="1.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="274" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">h¹ ∈ ℝ¹⁰⁰⁰</text>
+
+      <rect y="294" width="200" height="35" rx="5" fill="#a0c8e8" opacity="0.3" filter="url(#glow)">
+        <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" begin="1.4s" repeatCount="indefinite"/>
+      </rect>
+      <text x="100" y="316" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">c¹ ∈ ℝ¹⁰⁰⁰</text>
+    </g>
+  </g>
+
+  <!-- ===== BOTTOM ANNOTATION ===== -->
+  <g transform="translate(0,465)">
+    <text x="500" y="0" text-anchor="middle" fill="#ffd700" font-size="10" font-weight="600" opacity="0.5">The entire input sentence compresses into 8000 real numbers</text>
+    <text x="500" y="18" text-anchor="middle" fill="#ffd700" font-size="9" opacity="0.35">4 layers × 1000 units × 2 (h and c) = 8000 — this is vector v, the fixed-dimensional representation</text>
+    <text x="500" y="34" text-anchor="middle" fill="#c4607a" font-size="8" opacity="0.3">pink bars leave encoder → cross through gold transfer zone → arrive as blue bars in decoder</text>
+  </g>
+</svg>

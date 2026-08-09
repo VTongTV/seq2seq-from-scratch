@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 600" font-family="system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0e0b16"/><stop offset="100%" stop-color="#080610"/></linearGradient>
+    <linearGradient id="belt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a2235"/><stop offset="40%" stop-color="#1a1525"/><stop offset="100%" stop-color="#2a2235"/></linearGradient>
+    <linearGradient id="parcel-new" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#70e090"/><stop offset="100%" stop-color="#40a060"/></linearGradient>
+    <linearGradient id="parcel-keep" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#cc9900"/></linearGradient>
+    <linearGradient id="parcel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#888"/><stop offset="100%" stop-color="#444"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="bigGlow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect width="1050" height="600" fill="url(#bg)"/>
+
+  <text x="525" y="32" text-anchor="middle" fill="#ffd700" font-size="15" font-weight="600" opacity="0.8">LSTM Cell — Conveyor Belt with Gate Valves</text>
+
+  <!-- ============ THE CONVEYOR BELT (Cell State) ============ -->
+  <!-- Belt track -->
+  <rect x="50" y="260" width="950" height="50" rx="25" fill="url(#belt)" stroke="#ffd700" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Belt rollers (animated) -->
+  <g opacity="0.15">
+    <circle cx="100" cy="285" r="6" fill="#ffd700"><animate attributeName="cx" values="100;130;100" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="160" cy="285" r="6" fill="#ffd700"><animate attributeName="cx" values="160;190;160" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="220" cy="285" r="6" fill="#ffd700"><animate attributeName="cx" values="220;250;220" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="900" cy="285" r="6" fill="#ffd700"><animate attributeName="cx" values="900;930;900" dur="1.5s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- c(t-1) on the left -->
+  <text x="40" y="255" text-anchor="end" fill="#ffd700" font-size="11" font-weight="600" opacity="0.7">c(t−1)</text>
+  <!-- c(t) on the right -->
+  <text x="1010" y="255" text-anchor="start" fill="#ffd700" font-size="11" font-weight="600" opacity="0.7">c(t)</text>
+  <!-- Belt label -->
+  <text x="525" y="252" text-anchor="middle" fill="#ffd700" font-size="9" opacity="0.4">— cell state conveyor belt —</text>
+
+  <!-- ============ PARCELS ON THE BELT ============ -->
+  <!-- Parcel 1 (gold, kept by forget gate) -->
+  <g>
+    <rect x="80" y="268" width="22" height="34" rx="4" fill="url(#parcel-keep)" opacity="0.8"/>
+    <animateTransform attributeName="transform" type="translate" values="0,0;420,0;840,0;840,0" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <!-- Parcel 2 (gold, KEPT — stays bright) -->
+  <g>
+    <rect x="120" y="268" width="22" height="34" rx="4" fill="url(#parcel-keep)" opacity="0.8"/>
+    <animateTransform attributeName="transform" type="translate" values="0,0;420,0;840,0;840,0" dur="8s" begin="0.8s" repeatCount="indefinite"/>
+  </g>
+  <!-- Parcel 3 (gold, FADED by forget gate — goes grey) -->
+  <g>
+    <rect x="160" y="268" width="22" height="34" rx="4" fill="url(#parcel-keep)" opacity="0.8"/>
+    <animateTransform attributeName="transform" type="translate" values="0,0;200,0;200,0;200,0;200,0;600,0;1000,0;1000,0" dur="8s" begin="1.6s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#ffd700;#ffd700;#ffd700;#666;#444;#333;#222;#222" dur="8s" begin="1.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8;0.8;0.8;0.4;0.3;0.15;0;0" dur="8s" begin="1.6s" repeatCount="indefinite"/>
+  </g>
+  <!-- Parcel 4 (gold, kept) -->
+  <g>
+    <rect x="200" y="268" width="22" height="34" rx="4" fill="url(#parcel-keep)" opacity="0.7"/>
+    <animateTransform attributeName="transform" type="translate" values="0,0;420,0;840,0;840,0" dur="8s" begin="2.4s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- ============ FORGET GATE — PHYSICAL SHUTTER ============ -->
+  <g transform="translate(300,180)">
+    <!-- Gate housing -->
+    <rect x="0" y="0" width="80" height="150" rx="8" fill="#1a0a0a" stroke="#e05050" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- Shutter blades (animated open/close) -->
+    <rect x="10" y="25" width="60" height="4" rx="2" fill="#e05050" opacity="0.8">
+      <animate attributeName="y" values="25;15;25" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="38" width="60" height="4" rx="2" fill="#e05050" opacity="0.8">
+      <animate attributeName="y" values="38;48;38" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="55" width="60" height="4" rx="2" fill="#e05050" opacity="0.8">
+      <animate attributeName="y" values="55;45;55" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="68" width="60" height="4" rx="2" fill="#e05050" opacity="0.8">
+      <animate attributeName="y" values="68;78;68" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="85" width="60" height="4" rx="2" fill="#e05050" opacity="0.8">
+      <animate attributeName="y" values="85;75;85" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="98" width="60" height="4" rx="2" fill="#e05050" opacity="0.8">
+      <animate attributeName="y" values="98;108;98" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Multiply symbol -->
+    <circle cx="40" cy="140" r="10" fill="#1a0a0a" stroke="#e05050" stroke-width="1.5"/>
+    <text x="40" y="145" text-anchor="middle" fill="#e05050" font-size="14" font-weight="700">×</text>
+
+    <!-- Label -->
+    <text x="40" y="15" text-anchor="middle" fill="#e05050" font-size="9" font-weight="600" opacity="0.9">FORGET σ</text>
+  </g>
+
+  <!-- ============ INPUT GATE + CANDIDATE — HOPPER DROPS NEW PARCELS ============ -->
+  <g transform="translate(470,100)">
+    <!-- Hopper shape -->
+    <path d="M0,0 L80,0 L65,80 L15,80 Z" fill="#0a1a0a" stroke="#50e080" stroke-width="1.5" opacity="0.5"/>
+    <text x="40" y="20" text-anchor="middle" fill="#50e080" font-size="8" font-weight="600" opacity="0.9">INPUT σ</text>
+
+    <!-- New parcels dropping through hopper -->
+    <rect x="30" y="40" width="20" height="16" rx="3" fill="url(#parcel-new)" opacity="0">
+      <animate attributeName="y" values="40;80;120;160;200" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0.7;0.5;0" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="30" y="40" width="20" height="16" rx="3" fill="url(#parcel-new)" opacity="0">
+      <animate attributeName="y" values="40;80;120;160;200" dur="4s" begin="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0.7;0.5;0" dur="4s" begin="1.3s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Multiply symbol -->
+    <circle cx="40" cy="92" r="10" fill="#0a1a0a" stroke="#50e080" stroke-width="1.5"/>
+    <text x="40" y="97" text-anchor="middle" fill="#50e080" font-size="14" font-weight="700">×</text>
+  </g>
+
+  <!-- Candidate tanh block next to hopper -->
+  <g transform="translate(570,120)">
+    <rect width="60" height="60" rx="8" fill="#0a0a1a" stroke="#a080e0" stroke-width="1.5" opacity="0.5"/>
+    <text x="30" y="22" text-anchor="middle" fill="#a080e0" font-size="9" font-weight="600">tanh</text>
+    <!-- Squiggle showing squashing -->
+    <path d="M10,40 Q20,30 30,40 Q40,50 50,40" fill="none" stroke="#a080e0" stroke-width="2" opacity="0.6">
+      <animate attributeName="d" values="M10,40 Q20,30 30,40 Q40,50 50,40;M10,40 Q20,50 30,40 Q40,30 50,40;M10,40 Q20,30 30,40 Q40,50 50,40" dur="1.5s" repeatCount="indefinite"/>
+    </path>
+    <text x="30" y="55" text-anchor="middle" fill="#a080e0" font-size="7">[−1,1]</text>
+  </g>
+
+  <!-- ============ ADDITION NODE (where old + new merge) ============ -->
+  <g transform="translate(640,265)">
+    <circle r="18" fill="#1a1020" stroke="#ffd700" stroke-width="2" filter="url(#glow)"/>
+    <text y="6" text-anchor="middle" fill="#ffd700" font-size="18" font-weight="700">+</text>
+    <!-- Flash when parcels merge -->
+    <circle r="24" fill="#ffd700" opacity="0">
+      <animate attributeName="opacity" values="0;0.3;0" dur="2s" begin="1s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="18;28;18" dur="2s" begin="1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ============ OUTPUT GATE — LENS THAT LETS SOME LIGHT THROUGH ============ -->
+  <g transform="translate(740,180)">
+    <rect x="0" y="0" width="80" height="150" rx="8" fill="#1a1a0a" stroke="#e0c050" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- Lens blades rotating -->
+    <ellipse cx="40" cy="55" rx="25" ry="25" fill="#0a0a05" stroke="#e0c050" stroke-width="1" opacity="0.6"/>
+    <ellipse cx="40" cy="55" rx="20" ry="20" fill="#1a1a0a" stroke="#e0c050" stroke-width="0.5" opacity="0.4">
+      <animate attributeName="rx" values="20;10;20" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="20;10;20" dur="2.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="40" cy="55" rx="8" ry="8" fill="#ffd700" opacity="0.3">
+      <animate attributeName="rx" values="8;4;8" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="8;4;8" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2.5s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Multiply symbol -->
+    <circle cx="40" cy="100" r="10" fill="#1a1a0a" stroke="#e0c050" stroke-width="1.5"/>
+    <text x="40" y="105" text-anchor="middle" fill="#e0c050" font-size="14" font-weight="700">×</text>
+
+    <text x="40" y="140" text-anchor="middle" fill="#e0c050" font-size="9" font-weight="600">OUTPUT σ</text>
+  </g>
+
+  <!-- ============ tanh AFTER BELT ============ -->
+  <g transform="translate(850,255)">
+    <rect width="50" height="50" rx="10" fill="#0a0a1a" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+    <text x="25" y="22" text-anchor="middle" fill="#ffd700" font-size="9" font-weight="600">tanh</text>
+    <!-- Compression wave -->
+    <path d="M8,38 Q17,28 25,38 Q33,48 42,38" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="d" values="M8,38 Q17,28 25,38 Q33,48 42,38;M8,38 Q17,48 25,38 Q33,28 42,38;M8,38 Q17,28 25,38 Q33,48 42,38" dur="1.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- ============ h(t) OUTPUT BELOW ============ -->
+  <g transform="translate(920,310)">
+    <rect width="100" height="50" rx="8" fill="#0a0a1a" stroke="#a0c8e8" stroke-width="1.5" opacity="0.7"/>
+    <text x="50" y="22" text-anchor="middle" fill="#a0c8e8" font-size="12" font-weight="600">h(t)</text>
+    <text x="50" y="38" text-anchor="middle" fill="#a0c8e8" font-size="8" opacity="0.6">[B×1000]</text>
+    <!-- Light pulse emerging -->
+    <circle cx="50" cy="22" r="15" fill="#a0c8e8" opacity="0">
+      <animate attributeName="opacity" values="0;0.15;0" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="10;25;10" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ============ INPUTS FROM LEFT ============ -->
+  <!-- x(t) -->
+  <g transform="translate(20,340)">
+    <rect width="60" height="50" rx="8" fill="#1a1020" stroke="#f0c8a0" stroke-width="1.2" opacity="0.6"/>
+    <text x="30" y="22" text-anchor="middle" fill="#f0c8a0" font-size="10" font-weight="600">x(t)</text>
+    <text x="30" y="38" text-anchor="middle" fill="#f0c8a0" font-size="7">[B×1000]</text>
+  </g>
+  <!-- h(t-1) from above -->
+  <g transform="translate(440,40)">
+    <rect width="70" height="40" rx="8" fill="#0a0a1a" stroke="#a0c8e8" stroke-width="1.2" opacity="0.6"/>
+    <text x="35" y="25" text-anchor="middle" fill="#a0c8e8" font-size="10" font-weight="600">h(t−1)</text>
+  </g>
+
+  <!-- ============ FLOW ARROWS ============ -->
+  <!-- x(t) and h(t-1) merge into the gates -->
+  <g opacity="0.4">
+    <line x1="80" y1="365" x2="300" y2="285" stroke="#f0c8a0" stroke-width="1.5" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="80" y1="365" x2="470" y2="220" stroke="#f0c8a0" stroke-width="1.5" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="80" y1="365" x2="570" y2="180" stroke="#f0c8a0" stroke-width="1.5" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="80" y1="365" x2="740" y2="285" stroke="#f0c8a0" stroke-width="1.5" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+    <!-- h(t-1) to gates -->
+    <line x1="475" y1="80" x2="340" y2="180" stroke="#a0c8e8" stroke-width="1.5" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="475" y1="80" x2="510" y2="100" stroke="#a0c8e8" stroke-width="1.5" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="475" y1="80" x2="600" y2="120" stroke="#a0c8e8" stroke-width="1.5" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="475" y1="80" x2="780" y2="180" stroke="#a0c8e8" stroke-width="1.5" stroke-dasharray="4,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="-8" dur="0.5s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Belt to output gate -->
+  <line x1="820" y1="285" x2="850" y2="280" stroke="#ffd700" stroke-width="1" opacity="0.4"/>
+  <!-- tanh to h(t) -->
+  <line x1="900" y1="305" x2="930" y2="310" stroke="#a0c8e8" stroke-width="1" opacity="0.4"/>
+
+  <!-- ============ FORMULAS AT BOTTOM ============ -->
+  <g transform="translate(20,480)">
+    <rect width="1010" height="100" rx="8" fill="#0a0810" opacity="0.5" stroke="#ffd700" stroke-width="0.5"/>
+    <g font-size="10" opacity="0.75">
+      <text x="20" y="22" fill="#e05050">① Forget:  f = σ(Wf·x + Uf·h + bf)  —  dims old cell state</text>
+      <text x="20" y="44" fill="#50e080">② Input:    i = σ(Wi·x + Ui·h + bi)  —  gates new candidate</text>
+      <text x="20" y="66" fill="#a080e0">③ Candidate: g = tanh(Wg·x + Ug·h + bg)  —  new info to add</text>
+      <text x="520" y="22" fill="#ffd700" font-weight="600">④ Cell:    c(t) = f ⊙ c(t−1) + i ⊙ g</text>
+      <text x="520" y="44" fill="#e0c050">⑤ Output: o = σ(Wo·x + Uo·h + bo)  —  gates readout</text>
+      <text x="520" y="66" fill="#a0c8e8" font-weight="600">⑥ Hidden: h(t) = o ⊙ tanh(c(t))</text>
+      <text x="520" y="88" fill="#888" font-size="8">⊙ = element-wise multiply  |  σ = sigmoid [0,1]  |  tanh = [−1,1]</text>
+    </g>
+  </g>
+
+  <!-- ============ RECURRENT SELF-LOOP ============ -->
+  <path d="M970,335 C1020,335 1020,60 510,60 C490,60 475,70 475,80" fill="none" stroke="#a0c8e8" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.3">
+    <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1s" repeatCount="indefinite"/>
+  </path>
+  <text x="750" y="55" text-anchor="middle" fill="#a0c8e8" font-size="8" opacity="0.4">recurrent connection h(t) → h(t−1)</text>
+</svg>
